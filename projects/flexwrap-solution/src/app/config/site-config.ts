@@ -3,7 +3,13 @@ import { productCategories } from '../content/catalogue/product-categories';
 import { company, contact } from '../content/company';
 import { exportSupply, homepage, industries, quoteFields } from '../content/pages';
 
-const brand: BrandConfig & { name: string } = { name: company.name };
+const brand: BrandConfig & { name: string } = {
+  name: company.name,
+  logo: {
+    src: '/images/brand/flexwrap-logo.svg',
+    alt: 'FlexWrap Solution',
+  },
+};
 
 export const flexwrapSiteConfig = {
   company,
