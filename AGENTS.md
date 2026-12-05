@@ -1,6 +1,7 @@
 # Development and review guidelines
 
-- Keep changes focused and preserve existing work. Limit FW-WS01-T001 to the shared foundation and starter application. Defer FlexWrap-specific work, advanced CSS, animations, and 3D until their approved scope. Begin FW-WS02 only after independent acceptance of FW-WS01-T001.
+- Keep changes focused and preserve existing work. FW-WS01 and FW-WS02 are accepted. The current task is FW-WS03, FlexWrap application setup and client content.
+- Keep independent client applications in one Angular workspace. Keep client configuration and content independent of its presentation so the corporate layout can be replaced without rewriting business data. Shared UI is optional.
 - Use standalone, zoneless Angular and strict TypeScript and template checking. Keep shared APIs in `website-kit` and export them through its public API.
 - Maintain static prerendering and avoid server runtime dependencies unless a task explicitly requires them.
 - Keep dependencies compatible and review security implications when changing them. Give the user the exact local install command and wait for confirmation. Codex must never install dependencies automatically on the local machine. Keep global tooling and the DCP project and environment untouched.

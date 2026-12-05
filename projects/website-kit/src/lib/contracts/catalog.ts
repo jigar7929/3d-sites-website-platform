@@ -13,6 +13,7 @@ export interface ProductCategory {
   readonly slug: string;
   readonly name: string;
   readonly description?: string;
+  readonly applications?: readonly string[];
   /** Category guidance only. Individual product specifications are defined separately. */
   readonly indicativeSpecifications?: readonly ProductSpecification[];
   readonly products?: readonly Product[];

@@ -1,6 +1,8 @@
 # Website platform foundation
 
-An Angular workspace containing the `website-kit` library and a minimal `starter-website` application. The application is standalone, zoneless, and prerendered as static HTML.
+One Angular workspace hosts the shared `website-kit` library, the `starter-website` reference app, and the independent `flexwrap-solution` client app. Each app is standalone, zoneless, and prerendered as static HTML. FlexWrap keeps client data and configuration separate from its replaceable corporate presentation.
+
+FW-WS01 (foundation) and FW-WS02 (shared contracts) are accepted. FW-WS03 prepares the FlexWrap application, client content and initial landing page.
 
 Use Node.js 22.20.0 and npm 11.13.0. Install dependencies with `npm install`, then run:
 
@@ -11,7 +13,9 @@ npm test
 npm run verify:static
 ```
 
-Build the library before running or testing the application: the application resolves its public API from `dist/website-kit`. `npm start` serves the application after the library has been built. Static output is in `dist/starter-website/browser`.
+Both apps consume the public API from `dist/website-kit`. Run `npm run build` before serving the starter with `npm start`. Use `npm run start:flexwrap` for FlexWrap, or `npm run build:flexwrap` and `npm run test:flexwrap` to run its checks independently. The FlexWrap scripts build the library first. Static output is in each app's `dist/<app>/browser` directory.
+
+The planned catalogue uses `/products/:categorySlug` and `/products/:categorySlug/:productSlug`. When those routes are implemented, give Shrink Film one indexable page to avoid duplicate content.
 
 ## Production security review
 

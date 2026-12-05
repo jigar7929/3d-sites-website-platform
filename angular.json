@@ -101,6 +101,76 @@
           "builder": "@angular/build:unit-test"
         }
       }
+    },
+    "flexwrap-solution": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/flexwrap-solution",
+      "sourceRoot": "projects/flexwrap-solution/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/flexwrap-solution/src/main.ts",
+            "outputPath": "dist/flexwrap-solution",
+            "tsConfig": "projects/flexwrap-solution/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/flexwrap-solution/public",
+                "ignore": [ "**/.gitkeep" ]
+              }
+            ],
+            "styles": ["projects/flexwrap-solution/src/styles/styles.scss"],
+            "server": "projects/flexwrap-solution/src/main.server.ts",
+            "outputMode": "static"
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "flexwrap-solution:build:production"
+            },
+            "development": {
+              "buildTarget": "flexwrap-solution:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        }
+      }
     }
   }
 }

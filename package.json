@@ -5,8 +5,11 @@
   "packageManager": "npm@11.13.0",
   "scripts": {
     "start": "ng serve starter-website",
-    "build": "ng build website-kit && ng build starter-website",
-    "test": "ng test website-kit --watch=false && ng test starter-website --watch=false",
+    "start:flexwrap": "ng build website-kit && ng serve flexwrap-solution",
+    "build": "ng build website-kit && ng build starter-website && ng build flexwrap-solution",
+    "build:flexwrap": "ng build website-kit && ng build flexwrap-solution",
+    "test": "ng build website-kit && ng test website-kit --watch=false && ng test starter-website --watch=false && ng test flexwrap-solution --watch=false",
+    "test:flexwrap": "ng build website-kit && ng test flexwrap-solution --watch=false",
     "lint": "eslint .",
     "format:check": "prettier --check .",
     "verify:static": "node scripts/verify-static.mjs"

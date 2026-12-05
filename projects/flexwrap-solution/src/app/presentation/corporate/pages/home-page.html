@@ -1,0 +1,44 @@
+<header class="site-header">
+  <a href="/">{{ site.brand.name }}</a>
+</header>
+
+<main class="page">
+  <section class="intro" aria-labelledby="headline">
+    <h1 id="headline">{{ home.headline }}</h1>
+    <p class="subheading">{{ home.subheading }}</p>
+    <p>{{ home.description }}</p>
+    <div class="actions">
+      <a class="primary-action" href="#products">{{ home.actions.products }}</a>
+      <a href="#contact">{{ home.actions.quote }}</a>
+      <a [href]="whatsappUrl">{{ home.actions.whatsapp }}</a>
+    </div>
+  </section>
+
+  <section id="products" aria-labelledby="products-heading">
+    <h2 id="products-heading">Products</h2>
+    <ul class="products">
+      @for (category of site.productCategories; track category.id) {
+        <li>
+          <h3>{{ category.name }}</h3>
+          <p>{{ category.description }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact Us</h2>
+    <address>
+      <div>{{ site.contact.person }}</div>
+      <div>
+        <a [href]="'tel:' + phone">{{ site.contact.phone }}</a>
+      </div>
+      <div>
+        <a [href]="'mailto:' + site.contact.email">{{ site.contact.email }}</a>
+      </div>
+      <div>
+        <a [href]="site.contact.googleMapsUrl">{{ site.contact.address }}</a>
+      </div>
+    </address>
+  </section>
+</main>
