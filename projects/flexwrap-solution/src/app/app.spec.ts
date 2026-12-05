@@ -1,44 +1,117 @@
 import { TestBed } from '@angular/core/testing';
 import { Meta, Title } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { App } from './app';
 import { routes } from './app.routes';
 
-describe('FlexWrap landing page', () => {
-  it('shows approved content and uses reachable landing page and contact links', async () => {
+describe('FlexWrap corporate site', () => {
+  beforeEach(() => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
-    const harness = await RouterTestingHarness.create('/');
-    const page = harness.routeNativeElement!;
+  });
+
+  it('renders the approved hero, purpose-led categories and working contact actions', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await TestBed.inject(Router).navigateByUrl('/');
+    await fixture.whenStable();
+    const page: HTMLElement = fixture.nativeElement;
 
     expect(page.querySelector('h1')?.textContent?.trim()).toBe(
       'Protecting Surfaces. Securing Products. Delivering Confidence.',
     );
     expect(
-      [...page.querySelectorAll('#products h3')].map((node) => node.textContent?.trim()),
+      [...page.querySelectorAll('.range-card .eyebrow')].map((node) => node.textContent?.trim()),
+    ).toEqual(['Protect', 'Secure', 'Bundle', 'Seal']);
+    expect(
+      [...page.querySelectorAll('.range-card')].map((link) => link.getAttribute('href')),
     ).toEqual([
-      'Surface Protection Film',
-      'Stretch Film',
-      'Shrink Film',
-      'BOPP Self-Adhesive Tape',
+      '/products/surface-protection-film',
+      '/products/stretch-film',
+      '/products/shrink-film',
+      '/products/bopp-self-adhesive-tape',
     ]);
-    expect(page.querySelector('#contact address')?.textContent).toContain(
+    expect(page.querySelector('footer address')?.textContent).toContain(
       'Ahmedabad, Gujarat 382345',
     );
-    expect(page.querySelector('a[href="https://wa.me/919624425349"]')?.textContent?.trim()).toBe(
-      'Contact on WhatsApp',
-    );
+    expect(page.querySelector('a[href="https://wa.me/919624425349"]')).not.toBeNull();
     expect(page.querySelector('a[href="mailto:flexwrapsolution@gmail.com"]')).not.toBeNull();
     expect(page.querySelector('a[href="tel:+919624425349"]')).not.toBeNull();
-    expect(page.querySelectorAll('.actions a[href^="#"]')).toHaveLength(2);
-    for (const link of page.querySelectorAll('.actions a[href^="#"]')) {
-      expect(page.querySelector(link.getAttribute('href')!)).not.toBeNull();
-    }
-    expect(page.querySelector('a[href^="/products"]')).toBeNull();
     expect(TestBed.inject(Title).getTitle()).toContain(
       'FlexWrap Solution | Surface Protection Film',
     );
-    expect(TestBed.inject(Meta).getTag('name="description"')?.content).toContain(
-      'FlexWrap Solution offers customizable surface protection films',
+  });
+
+  it('supports disclosure controls and restores focus on Escape', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const page: HTMLElement = fixture.nativeElement;
+    const mobile = page.querySelector<HTMLButtonElement>('[aria-controls="primary-navigation"]')!;
+    const products = page.querySelector<HTMLButtonElement>('[aria-controls^="navigation-group-"]')!;
+    const menu = page.querySelector<HTMLElement>(`#${products.getAttribute('aria-controls')}`)!;
+
+    expect(menu.hidden).toBe(true);
+    mobile.click();
+    products.click();
+    await fixture.whenStable();
+    expect(mobile.getAttribute('aria-expanded')).toBe('true');
+    expect(products.getAttribute('aria-expanded')).toBe('true');
+    expect(menu.hidden).toBe(false);
+    expect(menu.querySelectorAll('.mega-card')).toHaveLength(4);
+
+    menu
+      .querySelector('a')!
+      .dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await fixture.whenStable();
+    expect(menu.hidden).toBe(true);
+    expect(document.activeElement).toBe(products);
+    products.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await fixture.whenStable();
+    expect(mobile.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(mobile);
+  });
+
+  it('renders category and product routes and redirects the duplicate Shrink Film route', async () => {
+    const harness = await RouterTestingHarness.create('/products/stretch-film');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent?.trim()).toBe(
+      'Stretch Film',
     );
+    expect(harness.routeNativeElement?.querySelectorAll('.list-links a')).toHaveLength(6);
+    expect(harness.routeNativeElement?.querySelector('.specs')?.textContent).toContain('LLDPE');
+
+    await harness.navigateByUrl('/products/stretch-film/hand-stretch-film');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent?.trim()).toBe(
+      'Hand Stretch Film',
+    );
+    expect(harness.routeNativeElement?.querySelector('.specs')).toBeNull();
+    expect(TestBed.inject(Meta).getTag('name="description"')?.content).toContain(
+      'Hand Stretch Film',
+    );
+
+    await harness.navigateByUrl('/products/shrink-film/shrink-film');
+    expect(TestBed.inject(Router).url).toBe('/products/shrink-film');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent?.trim()).toBe(
+      'Shrink Film',
+    );
+  });
+
+  it.each([
+    '/products/unknown-category',
+    '/products/bopp-self-adhesive-tape/hand-stretch-film',
+    '/missing-page',
+  ])('shows a non-indexable branded not-found page at %s', async (url) => {
+    const harness = await RouterTestingHarness.create(url);
+    const page = harness.routeNativeElement!;
+    const meta = TestBed.inject(Meta);
+    expect(TestBed.inject(Router).url).toBe(url);
+    expect(TestBed.inject(Title).getTitle()).toBe('Page not found | FlexWrap Solution');
+    expect(page.querySelector('main#main-content h1')?.textContent?.trim()).toBe('Page not found');
+    expect(page.querySelector('a[href="/"]')?.textContent?.trim()).toBe('Home');
+    expect(page.querySelector('a[href="/products"]')?.textContent?.trim()).toBe('Products');
+    expect(meta.getTag('name="robots"')?.content).toBe('noindex, follow');
+
+    await harness.navigateByUrl('/products');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent?.trim()).toBe('Products');
+    expect(meta.getTag('name="robots"')).toBeNull();
   });
 });

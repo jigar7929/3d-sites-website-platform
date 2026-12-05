@@ -1,0 +1,249 @@
+:host {
+  display: contents;
+}
+
+:where(.container) {
+  width: min(100% - 3rem, 82rem);
+  margin-inline: auto;
+}
+
+:where(.wordmark) {
+  display: inline-block;
+  color: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+:where(.nav-quote) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  background: var(--navy, #1e293b);
+  color: white;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.mega-menu[hidden] {
+  display: none;
+}
+
+.utility {
+  background: var(--navy, #1e293b);
+  color: white;
+  font-size: 0.77rem;
+}
+
+.utility-inner,
+.primary-inner,
+.utility-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.utility-inner {
+  min-height: 2.25rem;
+}
+.utility-market {
+  color: #d5e7f9;
+}
+.utility a {
+  text-decoration: none;
+}
+.utility a:hover {
+  text-decoration: underline;
+}
+
+.primary-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.primary-inner {
+  position: relative;
+  min-height: 4.625rem;
+}
+.wordmark img {
+  display: block;
+  width: auto;
+  max-width: 10.5rem;
+  max-height: 2.75rem;
+}
+.primary-navigation {
+  margin-left: auto;
+}
+.nav-list,
+.mega-cards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 1.35vw, 1.4rem);
+}
+.nav-action {
+  background: transparent;
+  border: 0;
+  padding: 0.65rem 0;
+  color: var(--navy, #1e293b);
+}
+.nav-action,
+.nav-quote {
+  white-space: nowrap;
+  font-size: 0.87rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.nav-action:hover,
+.nav-item.is-active > .nav-action,
+.nav-item.is-active button {
+  color: var(--link);
+}
+.nav-item.is-active > .nav-action {
+  border-bottom: 2px solid var(--blue);
+}
+.chevron {
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-left: 0.2em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-0.18em) rotate(45deg);
+}
+
+.mega-menu {
+  position: absolute;
+  top: calc(50% + 1rem);
+  right: 0;
+  width: min(100%, 49rem);
+  padding: 1.35rem;
+  background: white;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  box-shadow: 0 12px 28px #0b2e5917;
+}
+
+.catalogue-link {
+  display: inline-flex;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.mega-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+.mega-card {
+  display: grid;
+  gap: 0.45rem;
+  height: 100%;
+  padding: 0.8rem;
+  text-decoration: none;
+  background: var(--grey);
+  border: 1px solid var(--line);
+  line-height: 1.35;
+  font-weight: 650;
+}
+.mega-card:hover,
+.mega-active {
+  background: #e8f3fc;
+  border-color: var(--blue);
+}
+.mobile-toggle {
+  display: none;
+}
+.hamburger {
+  width: 1rem;
+  height: 0.8rem;
+  border-block: 2px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+
+@media (max-width: 72rem) {
+  .primary-inner {
+    min-height: 4.2rem;
+  }
+  .mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--line);
+    background: white;
+    color: var(--navy);
+    font-weight: 650;
+  }
+  .primary-navigation {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    max-height: calc(100dvh - 4.25rem);
+    overflow-y: auto;
+    padding: 1rem;
+    background: white;
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 28px #0b2e5917;
+  }
+  .primary-navigation.is-open {
+    display: block;
+  }
+  .nav-list {
+    display: grid;
+    gap: 0;
+  }
+  .nav-item + .nav-item {
+    border-top: 1px solid var(--line);
+  }
+  .nav-action {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.75rem 0.25rem;
+  }
+  .nav-quote {
+    margin-top: 0.7rem;
+  }
+  .mega-menu {
+    position: static;
+    width: 100%;
+    border-top: 1px solid var(--line);
+    box-shadow: none;
+    margin-bottom: 0.5rem;
+    padding: 0.8rem;
+  }
+}
+
+@media (max-width: 38rem) {
+  :where(.container) {
+    width: min(100% - 2rem, 82rem);
+  }
+
+  .utility-market,
+  .utility-email:not(:only-child) {
+    display: none;
+  }
+  .utility-contact {
+    margin-left: auto;
+  }
+  .mega-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

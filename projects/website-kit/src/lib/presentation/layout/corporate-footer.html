@@ -1,0 +1,67 @@
+<ng-content />
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="wordmark wordmark-light" [routerLink]="homeHref()">{{ brand().name }}</a>
+      @if (tagline(); as text) {
+        <p>{{ text }}</p>
+      }
+    </div>
+    @if (quickLinks().length) {
+      <nav aria-label="Footer quick links">
+        <h2>Explore</h2>
+        <ul>
+          @for (item of quickLinks(); track item.href) {
+            <li>
+              <a [routerLink]="item.href">{{ item.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+    }
+    @if (secondaryHeading(); as heading) {
+      <nav [attr.aria-label]="heading">
+        <h2>{{ heading }}</h2>
+        <ul>
+          @for (item of secondaryLinks(); track item.href) {
+            <li>
+              <a [routerLink]="item.href">{{ item.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+    }
+    @if (contact(); as details) {
+      <div>
+        <h2>Contact</h2>
+        <address>
+          @if (details.person) {
+            <div>{{ details.person }}</div>
+          }
+          @if (details.phone) {
+            <a [href]="links().phone">{{ details.phone }}</a>
+          }
+          @if (details.email) {
+            <a [href]="links().email">{{ details.email }}</a>
+          }
+          @if (details.address) {
+            @if (details.googleMapsUrl) {
+              <a [href]="details.googleMapsUrl">{{ details.address }}</a>
+            } @else {
+              <span>{{ details.address }}</span>
+            }
+          }
+        </address>
+      </div>
+    }
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; {{ year }} {{ brand().name }}</span>
+    @if (topFragment(); as fragment) {
+      <a [href]="router.url.split('#')[0] + '#' + fragment">
+        Back to top <span aria-hidden="true">&#8593;</span>
+      </a>
+    }
+  </div>
+</footer>

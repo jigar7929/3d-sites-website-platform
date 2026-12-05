@@ -3,5 +3,7 @@ import { provideServerRendering, RenderMode, withRoutes } from '@angular/ssr';
 import { appConfig } from './app.config';
 
 export const serverConfig = mergeApplicationConfig(appConfig, {
-  providers: [provideServerRendering(withRoutes([{ path: '', renderMode: RenderMode.Prerender }]))],
+  providers: [
+    provideServerRendering(withRoutes([{ path: '**', renderMode: RenderMode.Prerender }])),
+  ],
 });

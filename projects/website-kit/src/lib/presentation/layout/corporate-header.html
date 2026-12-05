@@ -1,0 +1,128 @@
+@if (utilityText() || contact().email || contact().phone) {
+  <div class="utility">
+    <div class="container utility-inner">
+      @if (utilityText(); as text) {
+        <span class="utility-market">{{ text }}</span>
+      }
+      <div class="utility-contact">
+        @if (contact().email; as email) {
+          <a class="utility-email" [href]="links().email">{{ email }}</a>
+        }
+        @if (contact().phone; as phone) {
+          <a [href]="links().phone">{{ phone }}</a>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+<header class="primary-header">
+  <div class="container primary-inner">
+    <a class="wordmark" [routerLink]="homeHref()" (click)="dismiss()">
+      @if (brand().logo; as logo) {
+        <img [src]="logo.src" [alt]="logo.alt || brand().name" />
+      } @else {
+        {{ brand().name }}
+      }
+    </a>
+
+    <button
+      #mobileToggle
+      class="mobile-toggle"
+      type="button"
+      aria-controls="primary-navigation"
+      [attr.aria-expanded]="mobileOpen()"
+      (click)="toggleMobile()"
+    >
+      <span class="hamburger" aria-hidden="true"></span>
+      {{ mobileOpen() ? 'Close' : 'Menu' }}
+    </button>
+
+    <nav
+      id="primary-navigation"
+      class="primary-navigation"
+      [class.is-open]="mobileOpen()"
+      aria-label="Primary"
+    >
+      <ul class="nav-list">
+        @for (item of navigation(); track item.href; let index = $index) {
+          <li
+            class="nav-item"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: !item.children?.length }"
+          >
+            @if (item.children?.length) {
+              <div
+                class="nav-disclosure"
+                (pointerenter)="showGroup(index, $event)"
+                (pointerleave)="hideHoveredGroup(index, $event)"
+              >
+                <button
+                  class="nav-action"
+                  type="button"
+                  [attr.aria-controls]="'navigation-group-' + index"
+                  [attr.aria-expanded]="openGroup()?.index === index"
+                  (click)="toggleGroup(index)"
+                >
+                  {{ item.label }} <span class="chevron" aria-hidden="true"></span>
+                </button>
+                <div
+                  [id]="'navigation-group-' + index"
+                  class="mega-menu"
+                  [hidden]="openGroup()?.index !== index"
+                >
+                  <a class="catalogue-link" [routerLink]="item.href" (click)="dismiss()">
+                    {{ overviewLabels()[item.href] || item.label }}
+                    <span aria-hidden="true">&#8599;</span>
+                  </a>
+                  <ul class="mega-cards">
+                    @for (child of item.children; track child.href) {
+                      <li>
+                        <a
+                          class="mega-card"
+                          [routerLink]="child.href"
+                          routerLinkActive="mega-active"
+                          ariaCurrentWhenActive="page"
+                          [routerLinkActiveOptions]="{ exact: true }"
+                          (click)="dismiss()"
+                        >
+                          @if (cardLabels()[child.href]; as label) {
+                            <span class="eyebrow">{{ label }}</span>
+                          }
+                          <span>{{ child.label }}</span>
+                        </a>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              </div>
+            } @else {
+              <a
+                class="nav-action"
+                [routerLink]="item.href"
+                routerLinkActive="current"
+                [routerLinkActiveOptions]="{ exact: true }"
+                ariaCurrentWhenActive="page"
+                (click)="dismiss()"
+                >{{ item.label }}</a
+              >
+            }
+          </li>
+        }
+        @if (primaryAction(); as action) {
+          <li class="nav-item">
+            <a
+              class="button button-primary nav-quote"
+              [routerLink]="action.href"
+              routerLinkActive="current"
+              [routerLinkActiveOptions]="{ exact: true }"
+              ariaCurrentWhenActive="page"
+              (click)="dismiss()"
+              >{{ action.label }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

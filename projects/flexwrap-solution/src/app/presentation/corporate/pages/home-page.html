@@ -1,44 +1,113 @@
-<header class="site-header">
-  <a href="/">{{ site.brand.name }}</a>
-</header>
-
-<main class="page">
-  <section class="intro" aria-labelledby="headline">
-    <h1 id="headline">{{ home.headline }}</h1>
-    <p class="subheading">{{ home.subheading }}</p>
-    <p>{{ home.description }}</p>
-    <div class="actions">
-      <a class="primary-action" href="#products">{{ home.actions.products }}</a>
-      <a href="#contact">{{ home.actions.quote }}</a>
-      <a [href]="whatsappUrl">{{ home.actions.whatsapp }}</a>
+<main id="main-content" tabindex="-1">
+  <section class="hero" aria-labelledby="headline">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">Flexible packaging &amp; surface protection</p>
+        <h1 id="headline">
+          @for (line of headlineLines; track line) {
+            <span>{{ line + ' ' }}</span>
+          }
+        </h1>
+        <p class="hero-subheading">{{ home.subheading }}</p>
+        <p class="hero-description">{{ home.description }}</p>
+        <div class="button-row">
+          <a class="button button-primary" routerLink="/products"
+            >{{ home.actions.products }} <span aria-hidden="true">↗</span></a
+          >
+          <a class="button button-secondary" routerLink="/request-a-quote">{{
+            home.actions.quote
+          }}</a>
+          <a class="text-link" [href]="links.whatsapp">{{ home.actions.whatsapp }}</a>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="images/film-study.svg" width="720" height="550" alt="" />
+        <figcaption><span>Layered film study</span><span>Illustrative artwork</span></figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="products" aria-labelledby="products-heading">
-    <h2 id="products-heading">Products</h2>
-    <ul class="products">
+  <div class="business-strip">
+    <dl class="container business-facts">
+      <div>
+        <dt>Established</dt>
+        <dd>{{ site.company.establishmentYear }}</dd>
+      </div>
+      <div>
+        <dt>Product categories</dt>
+        <dd>{{ site.productCategories.length }}</dd>
+      </div>
+      <div>
+        <dt>Markets</dt>
+        <dd>{{ site.company.markets.join(' & ') }}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <section id="products" class="container section-space" aria-labelledby="products-heading">
+    <div class="section-intro">
+      <div>
+        <p class="eyebrow section-kicker"><span aria-hidden="true">01</span> Product range</p>
+        <h2 id="products-heading">Films and tapes for the job at hand.</h2>
+      </div>
+      <a class="text-link" routerLink="/products"
+        >View the catalogue <span aria-hidden="true">↗</span></a
+      >
+    </div>
+    <ul class="product-range">
       @for (category of site.productCategories; track category.id) {
         <li>
-          <h3>{{ category.name }}</h3>
-          <p>{{ category.description }}</p>
+          <a class="range-card" [routerLink]="['/products', category.slug]">
+            <span class="film-swatch" [attr.data-film]="category.slug" aria-hidden="true"
+              ><i></i
+            ></span>
+            <span class="eyebrow">{{ purpose[category.slug] }}</span>
+            <h3>{{ category.name }}</h3>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
         </li>
       }
     </ul>
   </section>
 
-  <section id="contact" aria-labelledby="contact-heading">
-    <h2 id="contact-heading">Contact Us</h2>
-    <address>
-      <div>{{ site.contact.person }}</div>
+  <section class="about-band" aria-labelledby="about-heading">
+    <div class="container section-space about-grid">
       <div>
-        <a [href]="'tel:' + phone">{{ site.contact.phone }}</a>
+        <p class="eyebrow section-kicker"><span aria-hidden="true">02</span> About FlexWrap</p>
+        <h2 id="about-heading">Packaging shaped around your requirements.</h2>
+        <p>{{ site.company.introduction }}</p>
+        <a class="text-link" routerLink="/about"
+          >About FlexWrap Solution <span aria-hidden="true">↗</span></a
+        >
       </div>
-      <div>
-        <a [href]="'mailto:' + site.contact.email">{{ site.contact.email }}</a>
+      <ul class="reasons">
+        @for (reason of home.reasonsToChoose; track reason) {
+          <li>{{ reason }}</li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section-space market-grid" aria-labelledby="market-heading">
+    <div>
+      <p class="eyebrow section-kicker">
+        <span aria-hidden="true">03</span> Industries &amp; supply
+      </p>
+      <h2 id="market-heading">{{ supply.heading }}</h2>
+      <p>{{ supply.description }}</p>
+      <div class="button-row">
+        <a class="text-link" routerLink="/industries"
+          >Industries We Serve <span aria-hidden="true">↗</span></a
+        >
+        <a class="text-link" routerLink="/export"
+          >Export &amp; Supply <span aria-hidden="true">↗</span></a
+        >
       </div>
-      <div>
-        <a [href]="site.contact.googleMapsUrl">{{ site.contact.address }}</a>
-      </div>
-    </address>
+    </div>
+    <ul class="market-list">
+      @for (industry of industries.slice(0, 4); track industry) {
+        <li>{{ industry }}</li>
+      }
+    </ul>
   </section>
 </main>

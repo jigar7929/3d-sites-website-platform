@@ -1,0 +1,99 @@
+<main id="main-content" tabindex="-1">
+  <div class="page-banner">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a>
+        <span aria-current="page">{{ heading }}</span>
+      </nav>
+      <h1>{{ heading }}</h1>
+    </div>
+  </div>
+  <div class="container section-space">
+    @switch (page) {
+      @case ('about') {
+        <p class="lead">{{ site.company.introduction }}</p>
+        <div class="detail-grid">
+          <div>
+            <h2>Mission</h2>
+            <p>{{ site.company.mission }}</p>
+            <h2>Vision</h2>
+            <p>{{ site.company.vision }}</p>
+          </div>
+          <div>
+            <h2>Our values</h2>
+            <ul class="plain-list">
+              @for (value of site.company.values; track value) {
+                <li>{{ value }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+      @case ('industries') {
+        <ul class="plain-list industry-list">
+          @for (industry of content.industries; track industry) {
+            <li>{{ industry }}</li>
+          }
+        </ul>
+        <a class="text-link" routerLink="/products"
+          >Explore products <span aria-hidden="true">↗</span></a
+        >
+      }
+      @case ('export') {
+        <p class="lead">{{ content.exportSupply.description }}</p>
+        <ul class="plain-list">
+          @for (service of content.exportSupply.services; track service) {
+            <li>{{ service }}</li>
+          }
+        </ul>
+        <a class="button button-primary" routerLink="/request-a-quote">Request a Quote</a>
+      }
+      @case ('contact') {
+        <div class="detail-grid">
+          <div>
+            <h2>Ahmedabad office</h2>
+            <address>
+              <p>{{ site.contact.person }}</p>
+              <p>{{ site.contact.address }}</p>
+              <a class="text-link" [href]="site.contact.googleMapsUrl"
+                >Open in Google Maps <span aria-hidden="true">↗</span></a
+              >
+            </address>
+          </div>
+          <div>
+            <h2>Get in touch</h2>
+            <p>
+              <a [href]="links.phone">{{ site.contact.phone }}</a>
+            </p>
+            <p>
+              <a [href]="links.email">{{ site.contact.email }}</a>
+            </p>
+            <a class="button button-secondary" [href]="links.whatsapp">Contact on WhatsApp</a>
+          </div>
+        </div>
+      }
+      @case ('request-a-quote') {
+        <div class="detail-grid">
+          <div>
+            <h2>Send us your inquiry</h2>
+            <p>Use email or WhatsApp to share your requirements with FlexWrap Solution.</p>
+            <div class="button-row">
+              <a class="button button-primary" [href]="links.email + '?subject=Quote%20request'"
+                >Email FlexWrap</a
+              >
+              <a class="button button-secondary" [href]="links.whatsapp">WhatsApp</a>
+            </div>
+          </div>
+          <div>
+            <h2>Include in your request</h2>
+            <ul class="plain-list">
+              @for (field of content.quoteFields; track field.name) {
+                <li>{{ field.label }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</main>

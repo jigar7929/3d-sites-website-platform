@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 550">
+  <defs>
+    <linearGradient id="field" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#071c39"/><stop offset=".55" stop-color="#0b2e59"/><stop offset="1" stop-color="#11649e"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" x2=".25" y1="0" y2="1">
+      <stop stop-color="#638eab"/><stop offset=".18" stop-color="#e7f7ff"/><stop offset=".33" stop-color="#a6d3ed"/>
+      <stop offset=".51" stop-color="#4f92bf"/><stop offset=".76" stop-color="#225785"/><stop offset=".92" stop-color="#adcfe3"/><stop offset="1" stop-color="#214f7a"/>
+    </linearGradient>
+    <radialGradient id="face" cx=".42" cy=".36" r=".66">
+      <stop stop-color="#396f9b"/><stop offset=".45" stop-color="#badff1"/><stop offset=".67" stop-color="#649abc"/>
+      <stop offset=".9" stop-color="#d6f2ff"/><stop offset="1" stop-color="#5d8cab"/>
+    </radialGradient>
+    <linearGradient id="core" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#071b38"/><stop offset=".65" stop-color="#164b79"/><stop offset="1" stop-color="#add6ea"/>
+    </linearGradient>
+    <linearGradient id="sheet" x1=".14" x2=".95" y1="0" y2="1">
+      <stop stop-color="#caf0ff" stop-opacity=".88"/><stop offset=".28" stop-color="#8ad2f7" stop-opacity=".28"/>
+      <stop offset=".52" stop-color="#f0faff" stop-opacity=".7"/><stop offset=".77" stop-color="#1c78bc" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#d7f3ff" stop-opacity=".9"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#a6d7f5" stroke-opacity=".11"/>
+    </pattern>
+  </defs>
+  <path fill="url(#field)" d="M0 0h720v550H0z"/>
+  <path fill="url(#grid)" d="M0 0h720v550H0z"/>
+  <g fill="none" stroke="#65b9f1" stroke-opacity=".26">
+    <path d="M44 138 397 17M71 210 574 30M151 502l541-199M94 469l563-204"/>
+    <circle cx="375" cy="262" r="215"/><circle cx="375" cy="262" r="237" stroke-dasharray="2 9"/>
+    <path d="M30 30h36m-36 0v36m660-36h-36m36 0v36M30 520h36m-36 0v-36m660 36h-36m36 0v-36"/>
+  </g>
+  <path d="M84 373c120-29 222-118 304-137l207 7c-105 63-197 161-407 218Z" fill="#03152e" opacity=".5"/>
+  <path d="M149 195 405 96c47-18 109 18 131 73 22 53 7 108-34 124L239 395 149 195Z" fill="url(#body)" stroke="#b8dcf1" stroke-width="1.4"/>
+  <path d="M155 211 431 104m-264 113 286-111m-276 117 296-113m-291 121 306-115m-285 167 321-116m-304 164 325-126m-317 147 316-125m-321 149 310-121" fill="none" stroke="#eff9ff" stroke-opacity=".32"/>
+  <path d="M239 395 505 291c34-15 50-49 41-93-9-47-38-79-73-93 22 14 48 41 54 81 8 45-7 77-34 90L227 379Z" fill="#163d63" opacity=".37"/>
+  <g transform="translate(193 296) rotate(-28)">
+    <ellipse rx="77" ry="109" fill="url(#face)" stroke="#e1f4fd" stroke-width="2"/>
+    <g fill="none" stroke="#174b76" stroke-opacity=".48">
+      <ellipse rx="72" ry="102"/><ellipse rx="67" ry="96"/><ellipse rx="61" ry="89"/>
+      <ellipse rx="55" ry="82"/><ellipse rx="49" ry="75"/><ellipse rx="44" ry="67"/>
+      <ellipse rx="39" ry="60"/><ellipse rx="34" ry="53"/>
+    </g>
+    <ellipse rx="30" ry="46" fill="#b7d8e9" stroke="#edfbff" stroke-width="2"/>
+    <ellipse cx="4" cy="-3" rx="23" ry="36" fill="url(#core)" stroke="#163e65" stroke-width="2"/>
+    <path d="M-12-28c-13 19-12 43 3 57" fill="none" stroke="#edfbff" stroke-opacity=".7" stroke-width="2"/>
+  </g>
+  <path d="M232 390c82 11 171-55 233-110 72-63 142-83 225-72v102c-99-11-135-2-223 71-68 57-155 109-243 93-23-4-44-16-57-27Z" fill="url(#sheet)" stroke="#c7ebff" stroke-opacity=".78"/>
+  <g fill="none" stroke="#d1f0ff" stroke-opacity=".6">
+    <path d="M225 400c94 12 175-59 252-117 76-59 144-72 213-63"/>
+    <path d="M208 423c105 18 198-66 272-119 72-52 137-66 210-57"/>
+    <path d="M191 445c113 17 206-63 284-117 80-56 139-67 215-58"/>
+    <path d="M185 453c116 26 206-55 287-110 80-56 140-66 218-58"/>
+  </g>
+  <path d="M446 352c94-73 159-76 244-64" fill="none" stroke="#effaff" stroke-opacity=".64" stroke-width="3"/>
+  <g fill="#d4f0ff"><circle cx="94" cy="469" r="3"/><circle cx="657" cy="265" r="3"/><circle cx="397" cy="17" r="2"/></g>
+</svg>

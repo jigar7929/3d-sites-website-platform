@@ -15,7 +15,9 @@ npm run verify:static
 
 Both apps consume the public API from `dist/website-kit`. Run `npm run build` before serving the starter with `npm start`. Use `npm run start:flexwrap` for FlexWrap, or `npm run build:flexwrap` and `npm run test:flexwrap` to run its checks independently. The FlexWrap scripts build the library first. Static output is in each app's `dist/<app>/browser` directory.
 
-The planned catalogue uses `/products/:categorySlug` and `/products/:categorySlug/:productSlug`. When those routes are implemented, give Shrink Film one indexable page to avoid duplicate content.
+The FlexWrap corporate presentation and catalogue use `/products/:categorySlug` and `/products/:categorySlug/:productSlug`. Shrink Film has one indexable category page, and its detail URL redirects there. The quote page uses email and WhatsApp. Configure the supplied logo as `brand.logo` when its web asset is ready.
+
+Clients can opt into the `website-kit` corporate header and footer or supply their own layout. FlexWrap projects its inquiry section and film transition into the shared footer. At deployment, configure the host to serve `dist/flexwrap-solution/browser/404/index.html` for unknown URLs with an HTTP 404 status.
 
 ## Production security review
 

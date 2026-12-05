@@ -1,12 +1,14 @@
-import type { SiteConfig } from 'website-kit';
+import type { BrandConfig, SiteConfig } from 'website-kit';
 import { productCategories } from '../content/catalogue/product-categories';
 import { company, contact } from '../content/company';
 import { exportSupply, homepage, industries, quoteFields } from '../content/pages';
 
+const brand: BrandConfig & { name: string } = { name: company.name };
+
 export const flexwrapSiteConfig = {
   company,
   contact,
-  brand: { name: company.name },
+  brand,
   navigation: [
     { label: 'Home', href: '/' },
     { label: 'About Us', href: '/about' },

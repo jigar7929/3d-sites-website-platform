@@ -1,0 +1,105 @@
+<main id="main-content" tabindex="-1">
+  <div class="page-banner">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a>
+        @if (category) {
+          <a routerLink="/products">Products</a>
+          @if (product) {
+            <a [routerLink]="['/products', category.slug]">{{ category.name }}</a>
+          }
+        }
+        <span aria-current="page">{{ product?.name ?? category?.name ?? 'Products' }}</span>
+      </nav>
+      <p class="eyebrow">{{ category ? purpose[category.slug] : 'Product range' }}</p>
+      <h1>{{ product?.name ?? category?.name ?? 'Products' }}</h1>
+      <p>
+        @if (product) {
+          Part of the {{ category?.name }} range. Contact us for availability and specifications.
+        } @else {
+          {{
+            category?.description ??
+              'Explore films and tapes for surface protection, wrapping, bundling and sealing.'
+          }}
+        }
+      </p>
+    </div>
+  </div>
+
+  <div class="container section-space">
+    @if (category; as selected) {
+      @if (product; as item) {
+        <div class="detail-grid">
+          <span class="film-swatch" [attr.data-film]="selected.slug" aria-hidden="true"
+            ><i></i
+          ></span>
+          <div>
+            <h2>Discuss your requirements</h2>
+            @if (item.description) {
+              <p>{{ item.description }}</p>
+            }
+            <p>Share your application and required specifications with FlexWrap Solution.</p>
+            <div class="button-row">
+              <a class="button button-primary" routerLink="/request-a-quote">Request a Quote</a>
+              <a class="text-link" [routerLink]="['/products', selected.slug]"
+                >View category guidance</a
+              >
+            </div>
+          </div>
+        </div>
+      } @else {
+        @if ((selected.products?.length ?? 0) > 1) {
+          <h2>Products in this category</h2>
+          <ul class="list-links">
+            @for (item of selected.products; track item.id) {
+              <li>
+                <a [routerLink]="['/products', selected.slug, item.slug]"
+                  >{{ item.name }} <span aria-hidden="true">↗</span></a
+                >
+              </li>
+            }
+          </ul>
+        }
+        <div class="detail-grid">
+          <section aria-labelledby="specs">
+            <h2 id="specs">Indicative specifications</h2>
+            <p>Confirm available options for your application with FlexWrap Solution.</p>
+            <dl class="specs">
+              @for (specification of selected.indicativeSpecifications; track specification.label) {
+                <div>
+                  <dt>{{ specification.label }}</dt>
+                  <dd>{{ specification.value }} {{ specification.unit }}</dd>
+                </div>
+              }
+            </dl>
+          </section>
+          <section aria-labelledby="applications">
+            <h2 id="applications">Applications</h2>
+            <ul class="plain-list">
+              @for (application of selected.applications; track application) {
+                <li>{{ application }}</li>
+              }
+            </ul>
+            <a class="button button-primary" routerLink="/request-a-quote">Request a Quote</a>
+          </section>
+        </div>
+      }
+    } @else {
+      <ul class="catalogue-grid">
+        @for (entry of categories; track entry.id) {
+          <li>
+            <a [routerLink]="['/products', entry.slug]">
+              <span class="film-swatch" [attr.data-film]="entry.slug" aria-hidden="true"
+                ><i></i
+              ></span>
+              <span class="eyebrow">{{ purpose[entry.slug] }}</span>
+              <h2>{{ entry.name }}</h2>
+              <p>{{ entry.description }}</p>
+              <span class="text-link">Explore category <span aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</main>
