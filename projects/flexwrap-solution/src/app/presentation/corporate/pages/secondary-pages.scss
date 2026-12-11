@@ -40,6 +40,15 @@
 .detail-grid p + h2 {
   margin-top: 1.8rem;
 }
+.quote-grid {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+.quote-contact {
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--line);
+  background: var(--grey);
+  overflow-wrap: anywhere;
+}
 .plain-list {
   padding-left: 1.2rem;
   margin: 0 0 1.5rem;

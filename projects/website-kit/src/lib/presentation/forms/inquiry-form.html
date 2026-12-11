@@ -1,0 +1,79 @@
+<form [formGroup]="form" (ngSubmit)="submit()" [attr.aria-busy]="sending()" novalidate>
+  <fieldset [disabled]="sending()">
+    <div class="fields">
+      @for (field of textFields; track field.name) {
+        @let id = formId() + '-' + field.name;
+        @let error = errorFor(field.name);
+        <div>
+          <label [for]="id">{{ field.label }}</label>
+          <input
+            [id]="id"
+            [type]="field.type"
+            [autocomplete]="field.autocomplete"
+            [formControlName]="field.name"
+            [attr.name]="field.name"
+            [attr.maxlength]="limits[field.name]"
+            [attr.aria-invalid]="error ? 'true' : null"
+            [attr.aria-describedby]="error ? id + '-error' : null"
+            required
+          />
+          @if (error) {
+            <p class="field-error" [id]="id + '-error'">{{ error }}</p>
+          }
+        </div>
+      }
+
+      @let countryId = formId() + '-country';
+      @let countryError = errorFor('country');
+      <div class="wide">
+        <lib-country-select
+          [controlId]="countryId"
+          [countryCode]="form.controls.country.value"
+          [disabled]="sending()"
+          [errorId]="countryError ? countryId + '-error' : null"
+          (countryCodeChange)="setCountry($event)"
+        />
+        @if (countryError) {
+          <p class="field-error" [id]="countryId + '-error'">{{ countryError }}</p>
+        }
+      </div>
+
+      @let messageId = formId() + '-additionalMessage';
+      @let messageError = errorFor('additionalMessage');
+      <div class="wide">
+        <label [for]="messageId">Additional Message</label>
+        <textarea
+          [id]="messageId"
+          name="additionalMessage"
+          formControlName="additionalMessage"
+          [attr.maxlength]="limits.additionalMessage"
+          [attr.aria-invalid]="messageError ? 'true' : null"
+          [attr.aria-describedby]="messageError ? messageId + '-error' : null"
+          required
+          rows="5"
+        ></textarea>
+        @if (messageError) {
+          <p class="field-error" [id]="messageId + '-error'">{{ messageError }}</p>
+        }
+      </div>
+    </div>
+
+    @if (turnstileSiteKey().trim()) {
+      <lib-turnstile-challenge [siteKey]="turnstileSiteKey()" (tokenChange)="token.set($event)" />
+    } @else {
+      <p>Online inquiries are currently unavailable. Please use the direct contact options.</p>
+    }
+
+    <button
+      type="submit"
+      class="button button-primary"
+      [disabled]="sending() || !turnstileSiteKey().trim()"
+    >
+      {{ sending() ? 'Sending…' : 'Send inquiry' }}
+    </button>
+  </fieldset>
+  <p role="status">{{ feedback()?.kind === 'success' ? feedback()?.message : '' }}</p>
+  <p class="field-error" role="alert">
+    {{ feedback()?.kind === 'error' ? feedback()?.message : '' }}
+  </p>
+</form>

@@ -1,0 +1,41 @@
+<label [for]="controlId() + '-search'">Search countries</label>
+<input
+  #searchInput
+  [id]="controlId() + '-search'"
+  type="search"
+  autocomplete="off"
+  [value]="search()"
+  [disabled]="disabled()"
+  (input)="search.set(searchInput.value)"
+  (keydown.enter)="$event.preventDefault(); countryMenu.focus()"
+/>
+
+<label [for]="controlId()">Country</label>
+<select
+  #countryMenu
+  [id]="controlId()"
+  [name]="name()"
+  [disabled]="disabled()"
+  [attr.aria-invalid]="errorId() ? 'true' : null"
+  [attr.aria-describedby]="errorId()"
+  autocomplete="country"
+  required
+  (change)="choose($event)"
+>
+  <option value="" [attr.selected]="countryCode() ? null : ''" [selected]="!countryCode()">
+    Select a country
+  </option>
+  @if (currentOutsideMatches(); as country) {
+    <option [value]="country.code" selected [selected]="true">{{ country.name }}</option>
+  }
+  @for (country of matches(); track country.code) {
+    <option
+      [value]="country.code"
+      [attr.selected]="country.code === countryCode() ? '' : null"
+      [selected]="country.code === countryCode()"
+    >
+      {{ country.name }}
+    </option>
+  }
+</select>
+<p role="status">{{ matches().length ? '' : 'No matching countries.' }}</p>

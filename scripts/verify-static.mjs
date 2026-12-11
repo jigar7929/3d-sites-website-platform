@@ -111,6 +111,39 @@ for (const [category, count] of expectedCategories) {
 for (const route of ['about', 'industries', 'export', 'contact', 'request-a-quote']) {
   await verifyPage(join(flexwrapOutput, route));
 }
+const quotePage = new JSDOM(
+  await readFile(join(flexwrapOutput, 'request-a-quote', 'index.html'), 'utf8'),
+);
+try {
+  const { document } = quotePage.window;
+  const form = document.querySelector('main lib-inquiry-form form');
+  assert.ok(form, 'Missing prerendered inquiry form');
+  assert.deepEqual(
+    [...form.querySelectorAll('[required][name]')].map((field) => field.getAttribute('name')),
+    [
+      'companyName',
+      'contactPerson',
+      'mobileNumber',
+      'emailAddress',
+      'country',
+      'additionalMessage',
+    ],
+  );
+  const countries = form.querySelector('select[name="country"]');
+  assert.equal(countries?.value, 'IN');
+  assert.equal(countries?.options.length, 250);
+  assert.equal(countries?.selectedOptions[0]?.textContent.trim(), 'India');
+  assert.ok(form.querySelector('textarea[name="additionalMessage"]'));
+  const quoteContact = document.querySelector('main .quote-contact');
+  for (const protocol of ['tel:', 'mailto:', 'https://wa.me/']) {
+    assert.ok(quoteContact?.querySelector(`a[href^="${protocol}"]`));
+  }
+} finally {
+  quotePage.window.close();
+}
+console.log(
+  'Verified the six prerendered inquiry fields, default country, and direct contact links',
+);
 const shrinkRedirect = join(productDirectory, 'shrink-film', 'shrink-film', 'index.html');
 const redirectHtml = await readFile(shrinkRedirect, 'utf8');
 assert.match(redirectHtml, /http-equiv="refresh"[^>]+url=\/?products\/shrink-film\/?"/i);

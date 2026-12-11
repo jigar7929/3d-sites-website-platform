@@ -1,6 +1,7 @@
 # Development and review guidelines
 
-- Keep changes focused and preserve existing work. FW-WS01 and FW-WS02 are accepted. The current task is FW-WS03, FlexWrap application setup and client content.
+- Keep changes focused and preserve existing work. FW-WS01 through FW-WS06 are implemented, and the FlexWrap inquiry implementation is accepted for development continuation.
+- The FlexWrap production release still requires Turnstile and Resend configuration, rate limiting for `/api/inquiries`, deployment, and live email verification.
 - Keep independent client applications in one Angular workspace. Keep client configuration and content independent of its presentation so the corporate layout can be replaced without rewriting business data. Shared UI is optional.
 - Use standalone, zoneless Angular and strict TypeScript and template checking. Keep shared APIs in `website-kit` and export them through its public API.
 - Maintain static prerendering and avoid server runtime dependencies unless a task explicitly requires them.

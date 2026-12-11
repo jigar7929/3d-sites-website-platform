@@ -1,7 +1,7 @@
 import type { BrandConfig, SiteConfig } from 'website-kit';
 import { productCategories } from '../content/catalogue/product-categories';
 import { company, contact } from '../content/company';
-import { exportSupply, homepage, industries, quoteFields } from '../content/pages';
+import { exportSupply, homepage, industries } from '../content/pages';
 
 const brand: BrandConfig & { name: string } = {
   name: company.name,
@@ -36,4 +36,4 @@ export const flexwrapSiteConfig = {
   features: { showProductCatalog: true, showWhatsAppLink: true, showMap: true },
 } satisfies SiteConfig;
 
-export const flexwrapContent = { homepage, industries, exportSupply, quoteFields };
+export const flexwrapContent = { homepage, industries, exportSupply };

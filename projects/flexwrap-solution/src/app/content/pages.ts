@@ -63,12 +63,3 @@ export const exportSupply = {
     'FOB / CIF / CFR terms as mutually agreed',
   ],
 };
-
-export const quoteFields = [
-  { name: 'companyName', label: 'Company Name', required: true },
-  { name: 'contactPerson', label: 'Contact Person', required: true },
-  { name: 'mobileNumber', label: 'Mobile Number', required: true },
-  { name: 'emailAddress', label: 'Email Address', required: true },
-  { name: 'country', label: 'Country', required: true },
-  { name: 'additionalMessage', label: 'Additional Message', required: true },
-] as const;

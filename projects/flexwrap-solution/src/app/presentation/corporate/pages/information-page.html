@@ -73,25 +73,26 @@
         </div>
       }
       @case ('request-a-quote') {
-        <div class="detail-grid">
+        <div class="detail-grid quote-grid">
           <div>
             <h2>Send us your inquiry</h2>
-            <p>Use email or WhatsApp to share your requirements with FlexWrap Solution.</p>
-            <div class="button-row">
-              <a class="button button-primary" [href]="links.email + '?subject=Quote%20request'"
-                >Email FlexWrap</a
-              >
-              <a class="button button-secondary" [href]="links.whatsapp">WhatsApp</a>
-            </div>
+            <lib-inquiry-form
+              [defaultCountry]="inquiryConfig.defaultCountry"
+              [turnstileSiteKey]="inquiryConfig.turnstileSiteKey"
+              [submitInquiry]="sendInquiry"
+            />
+            <p>We use the information you submit to respond to your inquiry.</p>
           </div>
-          <div>
-            <h2>Include in your request</h2>
-            <ul class="plain-list">
-              @for (field of content.quoteFields; track field.name) {
-                <li>{{ field.label }}</li>
-              }
-            </ul>
-          </div>
+          <aside class="quote-contact">
+            <h2>Contact FlexWrap directly</h2>
+            <p>
+              <a [href]="links.phone">{{ site.contact.phone }}</a>
+            </p>
+            <p>
+              <a [href]="links.email + '?subject=Quote%20request'">{{ site.contact.email }}</a>
+            </p>
+            <a class="button button-secondary" [href]="links.whatsapp">WhatsApp</a>
+          </aside>
         </div>
       }
     }

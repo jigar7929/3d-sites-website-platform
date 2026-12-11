@@ -29,5 +29,7 @@ jobs:
       - run: npm run lint -- --max-warnings=0
       - name: Test library, starter and FlexWrap
         run: npm test
+      - name: Test inquiry Worker with fake providers
+        run: npm run test:server
       - name: Verify both prerendered applications
         run: npm run verify:static

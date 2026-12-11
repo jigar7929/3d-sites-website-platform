@@ -1,4 +1,4 @@
-import { flexwrapContent, flexwrapSiteConfig } from './site-config';
+import { flexwrapSiteConfig } from './site-config';
 
 describe('FlexWrap client content', () => {
   it('keeps the approved categories and products with stable IDs and route-safe slugs', () => {
@@ -27,20 +27,10 @@ describe('FlexWrap client content', () => {
     }
   });
 
-  it('prepares category navigation and the six mandatory quote fields', () => {
+  it('prepares category navigation', () => {
     const productsMenu = flexwrapSiteConfig.navigation.find(({ href }) => href === '/products');
     expect(productsMenu?.children?.map(({ href }) => href)).toEqual(
       flexwrapSiteConfig.productCategories.map(({ slug }) => `/products/${slug}`),
     );
-    expect(
-      flexwrapContent.quoteFields.filter(({ required }) => required).map(({ name }) => name),
-    ).toEqual([
-      'companyName',
-      'contactPerson',
-      'mobileNumber',
-      'emailAddress',
-      'country',
-      'additionalMessage',
-    ]);
   });
 });
