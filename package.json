@@ -6,8 +6,8 @@
   "scripts": {
     "start": "ng serve starter-website",
     "start:flexwrap": "ng build website-kit && ng serve flexwrap-solution",
-    "build": "ng build website-kit && ng build starter-website && ng build flexwrap-solution",
-    "build:flexwrap": "ng build website-kit && ng build flexwrap-solution",
+    "build": "ng build website-kit && ng build starter-website && ng build flexwrap-solution && node scripts/generate-flexwrap-seo.mjs",
+    "build:flexwrap": "ng build website-kit && ng build flexwrap-solution && node scripts/generate-flexwrap-seo.mjs",
     "test": "ng build website-kit && ng test website-kit --watch=false && ng test starter-website --watch=false && ng test flexwrap-solution --watch=false",
     "test:flexwrap": "ng build website-kit && ng test flexwrap-solution --watch=false",
     "test:server": "tsc -p server/tsconfig.json && vitest run server",

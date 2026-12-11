@@ -3,13 +3,13 @@ import { productCategories } from '../content/catalogue/product-categories';
 import { company, contact } from '../content/company';
 import { exportSupply, homepage, industries } from '../content/pages';
 
-const brand: BrandConfig & { name: string } = {
+const brand = {
   name: company.name,
   logo: {
     src: '/images/brand/flexwrap-logo.svg',
     alt: 'FlexWrap Solution',
   },
-};
+} satisfies BrandConfig & { name: string };
 
 export const flexwrapSiteConfig = {
   company,
@@ -32,6 +32,12 @@ export const flexwrapSiteConfig = {
     { label: 'Request a Quote', href: '/request-a-quote' },
   ],
   productCategories,
+  seo: {
+    origin: company.productionOrigin,
+    siteName: company.name,
+    allowIndexing: false,
+    defaultImage: { src: '/images/brand/flexwrap-share.png', alt: 'FlexWrap Solution logo' },
+  },
   seoByPath: { '/': homepage.seo },
   features: { showProductCatalog: true, showWhatsAppLink: true, showMap: true },
 } satisfies SiteConfig;

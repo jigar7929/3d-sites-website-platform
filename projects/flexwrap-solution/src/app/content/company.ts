@@ -9,7 +9,7 @@ export const company = {
   markets: ['Domestic', 'International'],
   registrations: ['GST', 'Udyam'],
   tagline: 'Customizable Solutions For All Your Packaging Needs',
-  plannedDomain: 'flexwrapsolution.com',
+  productionOrigin: 'https://www.flexwrapsolution.com',
   introduction:
     'FlexWrap Solution is an Ahmedabad-based flexible packaging and surface protection solutions company serving industrial, commercial and manufacturing customers across India and international markets. The company specializes in Surface Protection Films, Stretch Films, Shrink Films and BOPP Self-Adhesive Tapes. Its focus is on providing customized packaging and protection solutions according to customer requirements, product specifications and application needs.',
   mission:
@@ -30,7 +30,15 @@ export const company = {
   markets: readonly string[];
   registrations: readonly string[];
   tagline: string;
-  plannedDomain: string;
+  productionOrigin: string;
+};
+
+export const postalAddress = {
+  streetAddress: '36 Maha Shakti Estate, Opp. Arvind Park Society, Bapunagar',
+  addressLocality: 'Ahmedabad',
+  addressRegion: 'Gujarat',
+  postalCode: '382345',
+  addressCountry: 'IN',
 };
 
 export const contact = {
@@ -38,7 +46,6 @@ export const contact = {
   phone: '+91 96244 25349',
   whatsapp: '+91 96244 25349',
   email: 'flexwrapsolution@gmail.com',
-  address:
-    '36 Maha Shakti Estate, Opp. Arvind Park Society, Bapunagar, Ahmedabad, Gujarat 382345, India.',
+  address: `${postalAddress.streetAddress}, ${postalAddress.addressLocality}, ${postalAddress.addressRegion} ${postalAddress.postalCode}, India.`,
   googleMapsUrl: 'https://maps.app.goo.gl/3xXF1P8KY33dbY1y9?g_st=iw',
 } satisfies ContactInfo & { person: string };

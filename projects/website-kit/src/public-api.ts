@@ -9,6 +9,7 @@ export type { ImageAsset } from './lib/contracts/image-asset';
 export type {
   NavigationItem,
   SeoMetadata,
+  SeoSiteConfig,
   SiteConfig,
   SiteFeatures,
 } from './lib/contracts/site-config';
@@ -23,3 +24,6 @@ export { inquiryFieldError, inquiryLimits, parseInquiryFields } from './lib/inqu
 export type { InquiryFields } from './lib/inquiry/inquiry';
 export { submitInquiry } from './lib/inquiry/submit-inquiry';
 export type { InquirySubmission, InquirySubmitter } from './lib/inquiry/submit-inquiry';
+export { canonicalPageUrl } from './lib/seo/canonical-url';
+export { SeoService } from './lib/seo/seo-service';
+export type { SeoBusinessPage } from './lib/seo/seo-service';

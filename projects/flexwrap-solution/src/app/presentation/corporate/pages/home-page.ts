@@ -1,5 +1,4 @@
-import { Component, inject } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { contactLinks } from 'website-kit';
 import { flexwrapContent, flexwrapSiteConfig } from '../../../config/site-config';
@@ -19,11 +18,4 @@ export class HomePage {
   protected readonly links = contactLinks(this.site.contact);
   protected readonly supply = flexwrapContent.exportSupply;
   protected readonly industries = flexwrapContent.industries;
-
-  constructor() {
-    inject(Meta).updateTag({
-      name: 'description',
-      content: this.site.seoByPath['/'].description,
-    });
-  }
 }

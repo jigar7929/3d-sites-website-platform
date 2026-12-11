@@ -1,5 +1,7 @@
 import type { Routes } from '@angular/router';
+import type { PageLink, SeoPageData } from './config/seo-page-data';
 import { flexwrapSiteConfig } from './config/site-config';
+import { productSeoDescriptions } from './content/product-seo';
 import { CataloguePage } from './presentation/corporate/pages/catalogue-page';
 import { HomePage } from './presentation/corporate/pages/home-page';
 import { InformationPage } from './presentation/corporate/pages/information-page';
@@ -7,6 +9,16 @@ import { NotFoundPage } from './presentation/corporate/pages/not-found-page';
 
 const brand = flexwrapSiteConfig.company.name;
 const notFound = { component: NotFoundPage, title: `Page not found | ${brand}` };
+const productsPage: PageLink = { path: '/products', name: 'Products' };
+
+function pageSeo(
+  name: string,
+  description: string | undefined,
+  parents?: readonly PageLink[],
+  items?: readonly PageLink[],
+): SeoPageData {
+  return { name, metadata: { title: `${name} | ${brand}`, description }, parents, items };
+}
 
 const informationPages = [
   [
@@ -41,26 +53,44 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     component: HomePage,
-    title: flexwrapSiteConfig.seoByPath['/'].title,
+    data: {
+      seo: { name: 'Home', metadata: flexwrapSiteConfig.seoByPath['/'] } satisfies SeoPageData,
+    },
   },
   {
     path: 'products',
     component: CataloguePage,
-    title: `Products | ${brand}`,
     data: {
-      description:
+      seo: pageSeo(
+        productsPage.name,
         'Explore Surface Protection Film, Stretch Film, Shrink Film and BOPP Self-Adhesive Tape from FlexWrap Solution.',
+        undefined,
+        flexwrapSiteConfig.productCategories.map(({ slug, name }) => ({
+          path: `/products/${slug}`,
+          name,
+        })),
+      ),
     },
   },
   ...flexwrapSiteConfig.productCategories.flatMap((category): Routes => {
     const path = `products/${category.slug}`;
     const products = category.products ?? [];
+    const categoryPage = { path: `/${path}`, name: category.name };
     return [
       {
         path,
         component: CataloguePage,
-        title: `${category.name} | ${brand}`,
-        data: { category, description: category.description },
+        data: {
+          category,
+          seo: pageSeo(
+            category.name,
+            category.description,
+            [productsPage],
+            products.length > 1
+              ? products.map(({ slug, name }) => ({ path: `/${path}/${slug}`, name }))
+              : undefined,
+          ),
+        },
       },
       ...products.map((product) =>
         product.slug === category.slug
@@ -68,11 +98,14 @@ export const routes: Routes = [
           : {
               path: `${path}/${product.slug}`,
               component: CataloguePage,
-              title: `${product.name} | ${brand}`,
               data: {
                 product,
                 category,
-                description: `Discuss availability and specifications for ${product.name} from ${brand}.`,
+                seo: pageSeo(
+                  product.name,
+                  productSeoDescriptions[product.id] ?? product.description,
+                  [productsPage, categoryPage],
+                ),
               },
             },
       ),
@@ -81,8 +114,7 @@ export const routes: Routes = [
   ...informationPages.map(([path, heading, description]) => ({
     path,
     component: InformationPage,
-    title: `${heading} | ${brand}`,
-    data: { page: path, heading, description },
+    data: { page: path, heading, seo: pageSeo(heading, description) },
   })),
   { path: '404', ...notFound },
   { path: '**', ...notFound },

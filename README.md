@@ -20,6 +20,14 @@ The FlexWrap corporate presentation and catalogue use `/products/:categorySlug` 
 
 Clients can opt into the `website-kit` corporate header and footer or supply their own layout. FlexWrap projects its inquiry section and film transition into the shared footer. At deployment, configure the host to serve `dist/flexwrap-solution/browser/404/index.html` for unknown URLs with an HTTP 404 status.
 
+## FlexWrap search visibility
+
+FW-WS07-T002 adds route-based titles, descriptions, canonical links, social metadata, and JSON-LD. `npm run build` and `npm run build:flexwrap` create `sitemap.xml` and `robots.txt` in the FlexWrap browser output from the Angular prerender manifest. The sitemap contains the 27 canonical business URLs. Product photographs remain pending in T001. Social previews use a PNG rendering of the original company logo.
+
+The confirmed production origin is `https://www.flexwrapsolution.com`, configured for the FlexWrap client in `site-config.ts` from `company.productionOrigin`. Canonical page URLs use trailing slashes and omit query parameters and fragments. In T003, verify domain ownership, DNS, and TLS. Configure permanent redirects from HTTP and non-www variants to HTTPS on `www.flexwrapsolution.com`, preserving the path and query parameters. Verify that canonical paths serve the page directly and that the duplicate Shrink Film route redirects to its category.
+
+`allowIndexing` defaults to `false`, so business pages carry `noindex` while `robots.txt` permits crawlers to read the page directives. Protect preview hosts with access controls or an `X-Robots-Tag: noindex` response header, including previews of a release build. After release approval, enable `allowIndexing` in the production build and run `npm run verify:static` with `FLEXWRAP_EXPECT_INDEXING=1`. Verify live redirects, canonicals, robots directives, and the sitemap before submitting it. Keep the 404 non-indexable.
+
 ## Inquiry delivery
 
 The FlexWrap quote page posts to `/api/inquiries` on the same origin. The Worker entry point and Wrangler configuration are under `server/flexwrap-solution`. The shared handler uses the same field rules and ISO country data as the form. Tests replace external providers with controlled fakes.

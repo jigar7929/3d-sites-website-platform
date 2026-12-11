@@ -1,5 +1,4 @@
-import { Component, DestroyRef, inject } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -21,14 +20,4 @@ import { RouterLink } from '@angular/router';
     </main>
   `,
 })
-export class NotFoundPage {
-  constructor() {
-    const meta = inject(Meta);
-    const robots = meta.updateTag({ name: 'robots', content: 'noindex, follow' });
-    inject(DestroyRef).onDestroy(() => {
-      if (robots) {
-        meta.removeTagElement(robots);
-      }
-    });
-  }
-}
+export class NotFoundPage {}
