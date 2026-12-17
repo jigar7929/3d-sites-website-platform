@@ -1,0 +1,44 @@
+<header class="inner-banner" [class.has-image]="image()">
+  @if (image(); as hero) {
+    <picture class="inner-banner-media" [class.has-mobile-image]="mobileImage()">
+      @if (mobileImage(); as mobile) {
+        <source
+          media="(max-width: 36rem)"
+          [srcset]="mobile.src"
+          [attr.width]="mobile.width"
+          [attr.height]="mobile.height"
+        />
+      }
+      <img
+        class="inner-banner-image"
+        [src]="hero.src"
+        width="1920"
+        height="700"
+        fetchpriority="high"
+        alt=""
+      />
+    </picture>
+  }
+  <div class="container inner-banner-content">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      @for (parent of parents(); track parent.path) {
+        <a [routerLink]="parent.path">{{ parent.name }}</a>
+      }
+      <span aria-current="page">{{ heading() }}</span>
+    </nav>
+    @if (eyebrow(); as label) {
+      <p class="eyebrow">{{ label }}</p>
+    }
+    <h1>{{ heading() }}</h1>
+    @if (summary(); as description) {
+      <p class="summary">{{ description }}</p>
+    }
+  </div>
+  @if (image()?.illustrative) {
+    <p class="image-credit" [class.desktop-credit]="mobileImage()">AI-generated illustration</p>
+  }
+  @if (image() && mobileImage()?.credit; as credit) {
+    <p class="image-credit mobile-credit">{{ credit }}</p>
+  }
+</header>

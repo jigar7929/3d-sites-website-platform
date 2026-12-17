@@ -62,4 +62,39 @@ export const exportSupply = {
     'Shipping documentation',
     'FOB / CIF / CFR terms as mutually agreed',
   ],
+  audiences: [
+    'Importers',
+    'Distributors',
+    'Packaging companies',
+    'Industrial buyers',
+    'Manufacturers',
+    'Wholesalers',
+  ],
+  inquiryTopics: [
+    'Product and application',
+    'Required specifications and quantity',
+    'Destination port',
+    'Packing requirements',
+  ],
 };
+
+export const industryGroups = [
+  {
+    heading: 'Sheets, profiles and finished surfaces',
+    examples:
+      'Discuss temporary protection for stainless steel sheet and coil, aluminium profiles, acrylic sheet, WPC board, laminate, roofing sheet and UPVC profiles.',
+    industries: industries.slice(0, 7),
+    links: [{ path: '/products/surface-protection-film', name: 'Surface Protection Film' }],
+  },
+  {
+    heading: 'Packaging, storage and transport',
+    examples:
+      'Explore category options for pallet wrapping, product bundling, multipacks and carton sealing across packaging and logistics operations.',
+    industries: industries.slice(7),
+    links: [
+      { path: '/products/stretch-film', name: 'Stretch Film' },
+      { path: '/products/shrink-film', name: 'Shrink Film' },
+      { path: '/products/bopp-self-adhesive-tape', name: 'BOPP Self-Adhesive Tape' },
+    ],
+  },
+];

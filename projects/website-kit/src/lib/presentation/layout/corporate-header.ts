@@ -4,6 +4,14 @@ import type { BrandConfig, ContactInfo } from '../../contracts/company';
 import type { NavigationItem } from '../../contracts/site-config';
 import { contactLinks } from './contact-links';
 
+/** Optional card media keyed by the navigation item's href. */
+export interface NavigationCardImage {
+  readonly src: string;
+  readonly width: number;
+  readonly height: number;
+  readonly credit?: string;
+}
+
 @Component({
   selector: 'lib-corporate-header',
   imports: [RouterLink, RouterLinkActive],
@@ -23,6 +31,7 @@ export class CorporateHeader {
   readonly primaryAction = input<Pick<NavigationItem, 'label' | 'href'>>();
   readonly overviewLabels = input<Readonly<Record<string, string>>>({});
   readonly cardLabels = input<Readonly<Record<string, string>>>({});
+  readonly cardImages = input<Readonly<Partial<Record<string, NavigationCardImage>>>>({});
   protected readonly links = computed(() => contactLinks(this.contact()));
   protected readonly mobileOpen = signal(false);
   protected readonly openGroup = signal<{ index: number; mode: 'hover' | 'manual' } | null>(null);

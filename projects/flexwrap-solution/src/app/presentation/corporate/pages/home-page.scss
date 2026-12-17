@@ -116,8 +116,9 @@ h1 span:last-child {
   border: 1px solid var(--line);
   text-decoration: none;
   padding: 0.75rem;
+  border-radius: 0.55rem;
 }
-.range-card:hover {
+.range-card:is(:hover, :focus-visible) {
   border-color: var(--blue);
   background: #f4f9fd;
 }

@@ -14,6 +14,7 @@ export type {
   SiteFeatures,
 } from './lib/contracts/site-config';
 export { CorporateHeader } from './lib/presentation/layout/corporate-header';
+export type { NavigationCardImage } from './lib/presentation/layout/corporate-header';
 export { CorporateFooter } from './lib/presentation/layout/corporate-footer';
 export { contactLinks } from './lib/presentation/layout/contact-links';
 export { countries, getCountry } from './lib/countries/countries';

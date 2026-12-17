@@ -86,10 +86,27 @@
                           [routerLinkActiveOptions]="{ exact: true }"
                           (click)="dismiss()"
                         >
-                          @if (cardLabels()[child.href]; as label) {
-                            <span class="eyebrow">{{ label }}</span>
+                          @if (cardImages()[child.href]; as image) {
+                            <span class="mega-card-image">
+                              <img
+                                [src]="image.src"
+                                [width]="image.width"
+                                [height]="image.height"
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </span>
                           }
-                          <span>{{ child.label }}</span>
+                          <span class="mega-card-copy">
+                            @if (cardLabels()[child.href]; as label) {
+                              <span class="eyebrow">{{ label }}</span>
+                            }
+                            <span>{{ child.label }}</span>
+                            @if (cardImages()[child.href]?.credit; as credit) {
+                              <small class="mega-card-credit">{{ credit }}</small>
+                            }
+                          </span>
                         </a>
                       </li>
                     }

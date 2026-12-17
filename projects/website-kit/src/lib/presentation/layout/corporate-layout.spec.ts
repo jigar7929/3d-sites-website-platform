@@ -68,6 +68,7 @@ describe('optional corporate layout', () => {
     expect(submenu.hidden).toBe(false);
     expect(submenu.querySelector('a[href="/services"]')?.textContent).toContain('All services');
     expect(submenu.querySelector('a[href="/services/repairs"]')?.textContent).toContain('Maintain');
+    expect(submenu.querySelector('img')).toBeNull();
 
     expect(footer.querySelector('a[href="/welcome"]')?.textContent?.trim()).toBe(
       'Example Workshop',
@@ -79,5 +80,47 @@ describe('optional corporate layout', () => {
     expect(page.querySelector('lib-corporate-footer > p')?.textContent).toContain(
       'Bring your equipment',
     );
+  });
+
+  it('shows optional per-link images, with a text-only fallback in the same menu', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(CorporateHeader);
+    fixture.componentRef.setInput('brand', { name: 'Example Workshop' });
+    fixture.componentRef.setInput('homeHref', '/');
+    fixture.componentRef.setInput('navigation', [
+      {
+        label: 'Services',
+        href: '/services',
+        children: [
+          { label: 'Repairs', href: '/services/repairs' },
+          { label: 'Delivery', href: '/services/delivery' },
+        ],
+      },
+    ]);
+    fixture.componentRef.setInput('cardLabels', { '/services/repairs': 'Maintain' });
+    fixture.componentRef.setInput('cardImages', {
+      '/services/repairs': {
+        src: '/images/repairs.webp',
+        width: 640,
+        height: 416,
+        credit: 'Illustrative photo',
+      },
+    });
+    fixture.detectChanges();
+    const header: HTMLElement = fixture.nativeElement;
+    header.querySelector<HTMLButtonElement>('[aria-controls="navigation-group-0"]')!.click();
+    await fixture.whenStable();
+    const card = header.querySelector('.mega-card[href="/services/repairs"]')!;
+    const image = card.querySelector('img')!;
+    expect(image.getAttribute('src')).toBe('/images/repairs.webp');
+    expect(image.getAttribute('width')).toBe('640');
+    expect(image.getAttribute('height')).toBe('416');
+    expect(image.getAttribute('alt')).toBe('');
+    expect(card.textContent).toContain('Maintain');
+    expect(card.textContent).toContain('Repairs');
+    expect(card.textContent).toContain('Illustrative photo');
+    const fallback = header.querySelector('.mega-card[href="/services/delivery"]')!;
+    expect(fallback.querySelector('img')).toBeNull();
+    expect(fallback.textContent?.trim()).toBe('Delivery');
   });
 });

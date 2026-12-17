@@ -146,12 +146,13 @@ button {
 }
 .mega-cards {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.5rem;
 }
 .mega-card {
   display: grid;
-  gap: 0.45rem;
+  align-content: start;
+  gap: 0.55rem;
   height: 100%;
   padding: 0.8rem;
   text-decoration: none;
@@ -159,6 +160,37 @@ button {
   border: 1px solid var(--line);
   line-height: 1.35;
   font-weight: 650;
+}
+.mega-card:has(.mega-card-image) {
+  padding: 0.4rem;
+  border-radius: 0.35rem;
+}
+.mega-card-copy {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mega-card:has(.mega-card-image) .mega-card-copy {
+  padding: 0.1rem 0.3rem 0.35rem;
+}
+.mega-card-image {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 20 / 13;
+  border-radius: 0.18rem;
+  background: #edf2f7;
+}
+.mega-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mega-card-credit {
+  color: var(--muted, #475569);
+  font-size: 0.68rem;
+  font-weight: 400;
 }
 .mega-card:hover,
 .mega-active {
@@ -229,6 +261,14 @@ button {
     margin-bottom: 0.5rem;
     padding: 0.8rem;
   }
+  .mega-cards:has(.mega-card-image) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mega-card:has(.mega-card-image) {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    align-items: center;
+    min-height: 3.75rem;
+  }
 }
 
 @media (max-width: 38rem) {
@@ -245,5 +285,8 @@ button {
   }
   .mega-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mega-cards:has(.mega-card-image) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

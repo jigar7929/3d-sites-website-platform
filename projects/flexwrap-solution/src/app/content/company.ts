@@ -3,6 +3,7 @@ import type { CompanyInfo, ContactInfo } from 'website-kit';
 export const company = {
   name: 'FlexWrap Solution',
   establishmentYear: 2023,
+  establishmentDate: '26 December 2023',
   proprietor: 'Hemanshu Bavashiya',
   businessType: 'Proprietorship',
   businessActivities: ['Trading', 'Manufacturing'],
@@ -25,6 +26,7 @@ export const company = {
     'Timely supply',
   ],
 } satisfies CompanyInfo & {
+  establishmentDate: string;
   proprietor: string;
   businessType: string;
   markets: readonly string[];

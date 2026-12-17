@@ -150,61 +150,16 @@ p {
   transform: none;
 }
 
-.film-swatch {
-  --film-layer: #8fc5e2;
-  --film-angle: -19deg;
-  display: block;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  aspect-ratio: 2.35;
-  background:
-    repeating-linear-gradient(135deg, #ffffff30 0 1px, transparent 1px 15px),
-    linear-gradient(125deg, #dceaf4, var(--film-layer));
-}
-.film-swatch::before,
-.film-swatch::after,
-.film-swatch i {
-  content: '';
-  position: absolute;
-  width: 86%;
-  height: 72%;
-  left: 20%;
-  top: 5%;
-  border: 1px solid #eefaffb5;
-  box-shadow: 0 1px 0 #13497452;
-  background: linear-gradient(140deg, #effaffb5, #fff0 48%, #3b8cb94f);
-  transform: rotate(var(--film-angle));
-}
-.film-swatch::after {
-  top: 25%;
-  left: 9%;
-}
-.film-swatch i {
-  top: 46%;
-  left: -3%;
-}
-.film-swatch[data-film='stretch-film'] {
-  --film-layer: #86b4d9;
-  --film-angle: -11deg;
-}
-.film-swatch[data-film='stretch-film']::before,
-.film-swatch[data-film='stretch-film']::after,
-.film-swatch[data-film='stretch-film'] i {
-  border-radius: 45%;
-}
-.film-swatch[data-film='shrink-film'] {
-  --film-layer: #b5d7e9;
-  --film-angle: -34deg;
-}
-.film-swatch[data-film='bopp-self-adhesive-tape'] {
-  --film-layer: #788fb1;
-  --film-angle: -32deg;
-}
-.film-swatch[data-film='bopp-self-adhesive-tape']::before,
-.film-swatch[data-film='bopp-self-adhesive-tape']::after,
-.film-swatch[data-film='bopp-self-adhesive-tape'] i {
-  height: 42%;
+@media (prefers-reduced-motion: no-preference) {
+  .range-card,
+  .catalogue-grid a,
+  .list-links a,
+  .related-products a,
+  .category-links a {
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
 }
 
 @media (max-width: 38rem) {

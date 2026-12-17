@@ -86,7 +86,20 @@ describe('FlexWrap corporate site', () => {
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent?.trim()).toBe(
       'Hand Stretch Film',
     );
-    expect(harness.routeNativeElement?.querySelector('.specs')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('.product-specifications')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('#specs')?.textContent).toBe(
+      'Indicative category specifications',
+    );
+    expect(harness.routeNativeElement?.querySelector('.specs')?.textContent).toContain('LLDPE');
+    expect(harness.routeNativeElement?.querySelector('.product-intro p')?.textContent).toContain(
+      'manual',
+    );
+    expect(
+      harness.routeNativeElement?.querySelectorAll('.related-products a').length,
+    ).toBeGreaterThan(0);
+    expect(
+      harness.routeNativeElement?.querySelector('.inner-banner-image')?.getAttribute('src'),
+    ).toBe('/images/hero/hand-stretch-film.webp');
     expect(TestBed.inject(Meta).getTag('name="description"')?.content).toContain(
       'Hand Stretch Film',
     );
@@ -96,6 +109,30 @@ describe('FlexWrap corporate site', () => {
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent?.trim()).toBe(
       'Shrink Film',
     );
+  });
+
+  it('renders confirmed product specifications separately from indicative category guidance', async () => {
+    const path = 'products/stretch-film/hand-stretch-film';
+    const data = routes.find((route) => route.path === path)!.data!;
+    const product = {
+      ...data['product'],
+      specifications: [{ label: 'Confirmed roll width', value: 420, unit: 'mm' }],
+    };
+    TestBed.inject(Router).resetConfig(
+      routes.map((route) =>
+        route.path === path ? { ...route, data: { ...data, product } } : route,
+      ),
+    );
+    const { routeNativeElement: page } = await RouterTestingHarness.create('/' + path);
+    const confirmed = page?.querySelector('[aria-labelledby="product-specs"]');
+    const indicative = page?.querySelector('[aria-labelledby="specs"]');
+    expect(confirmed?.querySelector('h2')?.textContent).toBe('Confirmed product specifications');
+    expect(confirmed?.querySelector('dt')?.textContent).toBe('Confirmed roll width');
+    expect(confirmed?.querySelector('dd')?.textContent?.trim()).toBe('420 mm');
+    expect(confirmed?.textContent).not.toContain('LLDPE');
+    expect(indicative?.querySelector('h2')?.textContent).toBe('Indicative category specifications');
+    expect(indicative?.textContent).toContain('LLDPE');
+    expect(indicative?.textContent).not.toContain('Confirmed roll width');
   });
 
   it.each([

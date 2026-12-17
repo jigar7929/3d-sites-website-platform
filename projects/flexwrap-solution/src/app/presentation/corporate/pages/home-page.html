@@ -58,9 +58,9 @@
       @for (category of site.productCategories; track category.id) {
         <li>
           <a class="range-card" [routerLink]="['/products', category.slug]">
-            <span class="film-swatch" [attr.data-film]="category.slug" aria-hidden="true"
-              ><i></i
-            ></span>
+            @if (categoryImages['/products/' + category.slug]; as image) {
+              <app-catalogue-photo [image]="image" />
+            }
             <span class="eyebrow">{{ purpose[category.slug] }}</span>
             <h3>{{ category.name }}</h3>
             <span class="card-arrow" aria-hidden="true">↗</span>

@@ -1,57 +1,140 @@
 <main id="main-content" tabindex="-1">
-  <div class="page-banner">
-    <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a routerLink="/">Home</a>
-        <span aria-current="page">{{ heading }}</span>
-      </nav>
-      <h1>{{ heading }}</h1>
-    </div>
-  </div>
-  <div class="container section-space">
+  <app-inner-page-banner [heading]="heading" [image]="hero" />
+  <div class="container section-space information-content">
     @switch (page) {
       @case ('about') {
-        <p class="lead">{{ site.company.introduction }}</p>
         <div class="detail-grid">
+          <section aria-labelledby="company-overview">
+            <h2 id="company-overview">Flexible packaging from Ahmedabad</h2>
+            <p class="lead">{{ site.company.introduction }}</p>
+            <p>
+              We aim to build long-term relationships with manufacturers, distributors, packaging
+              companies and industrial customers through product quality, customization and reliable
+              supply.
+            </p>
+          </section>
+          <section class="guidance-panel" aria-labelledby="company-facts">
+            <h2 id="company-facts">Company at a glance</h2>
+            <dl class="specs">
+              <div>
+                <dt>Established</dt>
+                <dd>{{ site.company.establishmentDate }}</dd>
+              </div>
+              <div>
+                <dt>Proprietor</dt>
+                <dd>{{ site.company.proprietor }}</dd>
+              </div>
+              <div>
+                <dt>Business type</dt>
+                <dd>{{ site.company.businessType }}</dd>
+              </div>
+              <div>
+                <dt>Business activities</dt>
+                <dd>{{ site.company.businessActivities.join(' and ') }}</dd>
+              </div>
+              <div>
+                <dt>Head office</dt>
+                <dd>Ahmedabad, Gujarat, India</dd>
+              </div>
+              <div>
+                <dt>Markets</dt>
+                <dd>Domestic India and international export</dd>
+              </div>
+              <div>
+                <dt>Registrations</dt>
+                <dd>{{ site.company.registrations.join(' and ') }}</dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+        <div class="detail-grid information-section">
           <div>
             <h2>Mission</h2>
             <p>{{ site.company.mission }}</p>
             <h2>Vision</h2>
             <p>{{ site.company.vision }}</p>
           </div>
-          <div>
-            <h2>Our values</h2>
+          <section aria-labelledby="values">
+            <h2 id="values">Our values</h2>
             <ul class="plain-list">
               @for (value of site.company.values; track value) {
                 <li>{{ value }}</li>
               }
             </ul>
-          </div>
+          </section>
         </div>
       }
       @case ('industries') {
-        <ul class="plain-list industry-list">
-          @for (industry of content.industries; track industry) {
-            <li>{{ industry }}</li>
+        <p class="lead">
+          Explore the packaging and protection options relevant to your materials, handling and
+          shipping needs.
+        </p>
+        <div class="detail-grid">
+          @for (group of content.industryGroups; track group.heading) {
+            <section class="guidance-panel">
+              <h2>{{ group.heading }}</h2>
+              <ul class="plain-list industry-list">
+                @for (industry of group.industries; track industry) {
+                  <li>{{ industry }}</li>
+                }
+              </ul>
+              <p>{{ group.examples }}</p>
+              <ul class="category-links">
+                @for (link of group.links; track link.path) {
+                  <li>
+                    <a [routerLink]="link.path">
+                      @if (categoryImages[link.path]; as image) {
+                        <app-catalogue-photo [image]="image" />
+                      }
+                      <span class="card-name">{{ link.name }}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            </section>
           }
-        </ul>
-        <a class="text-link" routerLink="/products"
-          >Explore products <span aria-hidden="true">↗</span></a
-        >
+        </div>
       }
       @case ('export') {
-        <p class="lead">{{ content.exportSupply.description }}</p>
-        <ul class="plain-list">
-          @for (service of content.exportSupply.services; track service) {
-            <li>{{ service }}</li>
-          }
-        </ul>
-        <a class="button button-primary" routerLink="/request-a-quote">Request a Quote</a>
+        <p class="lead">FlexWrap Solution serves customers in India and international markets.</p>
+        <div class="detail-grid">
+          <section class="guidance-panel" aria-labelledby="export-buyers">
+            <h2 id="export-buyers">Who we welcome inquiries from</h2>
+            <ul class="plain-list">
+              @for (audience of content.exportSupply.audiences; track audience) {
+                <li>{{ audience }}</li>
+              }
+            </ul>
+          </section>
+          <section class="guidance-panel" aria-labelledby="export-services">
+            <h2 id="export-services">Export and supply services</h2>
+            <ul class="plain-list">
+              @for (service of content.exportSupply.services; track service) {
+                <li>{{ service }}</li>
+              }
+            </ul>
+          </section>
+        </div>
+        <section class="quote-panel" aria-labelledby="export-inquiry">
+          <div>
+            <h2 id="export-inquiry">Prepare an export inquiry</h2>
+            <p>
+              Use Additional Message in the quote form to share details that apply to your shipment.
+            </p>
+            <ul class="plain-list">
+              @for (topic of content.exportSupply.inquiryTopics; track topic) {
+                <li>{{ topic }}</li>
+              }
+            </ul>
+          </div>
+          <a class="button button-primary" routerLink="/request-a-quote">Request a Quote</a>
+        </section>
       }
       @case ('contact') {
         <div class="detail-grid">
-          <div>
-            <h2>Ahmedabad office</h2>
+          <section class="guidance-panel" aria-labelledby="office-contact">
+            <h2 id="office-contact">Ahmedabad office</h2>
             <address>
               <p>{{ site.contact.person }}</p>
               <p>{{ site.contact.address }}</p>
@@ -59,23 +142,30 @@
                 >Open in Google Maps <span aria-hidden="true">↗</span></a
               >
             </address>
-          </div>
-          <div>
-            <h2>Get in touch</h2>
+          </section>
+          <section class="guidance-panel" aria-labelledby="direct-contact">
+            <h2 id="direct-contact">Get in touch</h2>
             <p>
               <a [href]="links.phone">{{ site.contact.phone }}</a>
             </p>
             <p>
               <a [href]="links.email">{{ site.contact.email }}</a>
             </p>
-            <a class="button button-secondary" [href]="links.whatsapp">Contact on WhatsApp</a>
-          </div>
+            <div class="button-row">
+              <a class="button button-primary" routerLink="/request-a-quote">Request a Quote</a>
+              <a class="button button-secondary" [href]="links.whatsapp">Contact on WhatsApp</a>
+            </div>
+          </section>
         </div>
       }
       @case ('request-a-quote') {
         <div class="detail-grid quote-grid">
           <div>
             <h2>Send us your inquiry</h2>
+            <p>
+              In Additional Message, include the product or application, quantity and any dimensions
+              or packing details you already know.
+            </p>
             <lib-inquiry-form
               [defaultCountry]="inquiryConfig.defaultCountry"
               [turnstileSiteKey]="inquiryConfig.turnstileSiteKey"

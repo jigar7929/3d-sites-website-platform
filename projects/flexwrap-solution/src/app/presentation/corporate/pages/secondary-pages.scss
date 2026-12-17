@@ -69,42 +69,46 @@ address {
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
-.catalogue-grid a {
+.catalogue-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.list-links {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.catalogue-grid a,
+.list-links a {
   display: grid;
   align-content: start;
   gap: 0.55rem;
   height: 100%;
-  padding: 1rem;
+  padding: clamp(0.55rem, 1.4vw, 1rem);
   border: 1px solid var(--line);
+  border-radius: 0.55rem;
   text-decoration: none;
 }
-.catalogue-grid a:hover,
-.list-links a:hover {
+.catalogue-grid a:is(:hover, :focus-visible),
+.list-links a:is(:hover, :focus-visible),
+.category-links a:is(:hover, :focus-visible),
+.related-products a:is(:hover, :focus-visible) {
   background: #f4f9fd;
   border-color: var(--blue);
 }
-.catalogue-grid h2 {
-  margin: 0;
-  font-size: 1.55rem;
-}
 .catalogue-grid p {
   color: var(--muted);
+  margin: 0 0 0.3rem;
 }
-.list-links {
-  margin-bottom: 3rem;
-}
-.list-links a {
+.list-links .card-name {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  font-weight: 650;
-  text-decoration: none;
+  gap: 0.3rem;
+  padding: 0.15rem 0.25rem;
+}
+.card-name {
+  font-weight: 700;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .specs > div {
   display: grid;
@@ -120,10 +124,99 @@ address {
   margin: 0;
 }
 
-@media (max-width: 45rem) {
-  .detail-grid,
-  .catalogue-grid,
-  .list-links {
-    grid-template-columns: 1fr;
+@media (max-width: 65rem) {
+  .catalogue-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+@media (max-width: 45rem) {
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.catalogue-content,
+.information-content {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.catalogue-content h2,
+.information-content h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.55rem, 3vw, 2.35rem);
+}
+
+.catalogue-content .catalogue-grid h2 {
+  margin: 0;
+  font-size: clamp(1.12rem, 1.65vw, 1.65rem);
+}
+
+.product-intro > :last-child,
+.guidance-panel > :last-child,
+.quote-panel > div > :last-child {
+  margin-bottom: 0;
+}
+
+.guidance-panel,
+.quote-panel {
+  min-width: 0;
+  padding: clamp(1.1rem, 2.7vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--grey);
+}
+
+.product-guidance {
+  gap: clamp(1rem, 3vw, 2.25rem);
+  align-items: stretch;
+}
+
+.quote-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem 2rem;
+  background: #eef5fb;
+}
+
+.quote-panel > div {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+
+.category-links,
+.related-products .link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.category-links a,
+.related-products a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+  height: 100%;
+  padding: 0.5rem;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  text-decoration: none;
+}
+.category-links a:has(app-catalogue-photo),
+.related-products a:has(app-catalogue-photo) {
+  grid-template-columns: 5.25rem minmax(0, 1fr) auto;
+}
+
+#specs {
+  scroll-margin-top: 6rem;
 }

@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { contactLinks, CorporateFooter, CorporateHeader } from 'website-kit';
 import { flexwrapSiteConfig } from './config/site-config';
+import { categoryImages } from './content/catalogue/catalogue-images';
 import { filmPurposes } from './presentation/corporate/film-purposes';
 import { FilmTransition } from './presentation/corporate/layout/film-transition';
 
@@ -21,6 +22,7 @@ import { FilmTransition } from './presentation/corporate/layout/film-transition'
       [primaryAction]="quote"
       [overviewLabels]="{ '/products': 'View all products' }"
       [cardLabels]="purposeLabels"
+      [cardImages]="categoryImages"
     />
     <router-outlet />
     <lib-corporate-footer
@@ -54,6 +56,7 @@ import { FilmTransition } from './presentation/corporate/layout/film-transition'
 })
 export class App {
   protected readonly site = flexwrapSiteConfig;
+  protected readonly categoryImages = categoryImages;
   protected readonly router = inject(Router);
   protected readonly links = contactLinks(this.site.contact);
   protected readonly quote = this.site.navigation.find(({ href }) => href === '/request-a-quote');

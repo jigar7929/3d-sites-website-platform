@@ -20,6 +20,14 @@ The FlexWrap corporate presentation and catalogue use `/products/:categorySlug` 
 
 Clients can opt into the `website-kit` corporate header and footer or supply their own layout. FlexWrap projects its inquiry section and film transition into the shared footer. At deployment, configure the host to serve `dist/flexwrap-solution/browser/404/index.html` for unknown URLs with an HTTP 404 status.
 
+## FlexWrap product imagery
+
+The 26 inner-page banners use labeled AI-generated illustrations for the catalogue and corporate pages. When FlexWrap supplies approved photographs, replace the relevant WebP files under `projects/flexwrap-solution/public/images/hero/` and update each image's `illustrative` flag in `inner-page-images.ts`. Keep the subject on the right and verify the heading and breadcrumb remain readable at each breakpoint.
+
+The menu, product cards, related products, Industries links and mobile catalogue banners use 640 × 416 crops under `projects/flexwrap-solution/public/images/catalogue/`. Replace the relevant entries in `catalogue-images.ts` when approved client photographs are available. Each entry holds its URL, intrinsic dimensions and optional illustration credit. The shared header accepts imagery by navigation href, and its cards also support text-only navigation.
+
+The [Manufacturing & Infrastructure and Quality Assurance drafts](docs/flexwrap-capability-content-draft.md) are for client confirmation before publication.
+
 ## FlexWrap search visibility
 
 FW-WS07-T002 adds route-based titles, descriptions, canonical links, social metadata, and JSON-LD. `npm run build` and `npm run build:flexwrap` create `sitemap.xml` and `robots.txt` in the FlexWrap browser output from the Angular prerender manifest. The sitemap contains the 27 canonical business URLs. Product photographs remain pending in T001. Social previews use a PNG rendering of the original company logo.
