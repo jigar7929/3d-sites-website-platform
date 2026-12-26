@@ -2,6 +2,7 @@ import type { BrandConfig, SiteConfig } from 'website-kit';
 import { productCategories } from '../content/catalogue/product-categories';
 import { company, contact } from '../content/company';
 import { exportSupply, homepage, industries, industryGroups } from '../content/pages';
+import { allowIndexing } from './search-indexing';
 
 const brand = {
   name: company.name,
@@ -35,7 +36,7 @@ export const flexwrapSiteConfig = {
   seo: {
     origin: company.productionOrigin,
     siteName: company.name,
-    allowIndexing: false,
+    allowIndexing,
     defaultImage: { src: '/images/brand/flexwrap-share.png', alt: 'FlexWrap Solution logo' },
   },
   seoByPath: { '/': homepage.seo },

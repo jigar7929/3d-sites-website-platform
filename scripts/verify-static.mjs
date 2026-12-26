@@ -87,6 +87,23 @@ const expectedCategories = new Map([
 const origin = 'https://www.flexwrapsolution.com';
 const sharePath = '/images/brand/flexwrap-share.png';
 const expectPublicIndexing = process.env['FLEXWRAP_EXPECT_INDEXING'] === '1';
+const pagesHeaders = await readFile(join(flexwrapOutput, '_headers'), 'utf8');
+const headerRules = pagesHeaders.trim().split(/\r?\n\r?\n/);
+for (const host of [
+  'https://flexwrapsolution.com/*',
+  'https://:project.pages.dev/*',
+  'https://:version.:project.pages.dev/*',
+]) {
+  assert.ok(
+    headerRules.some((rule) => {
+      const [pattern, ...headers] = rule.split(/\r?\n/);
+      return (
+        pattern === host && headers.some((header) => header.trim() === 'X-Robots-Tag: noindex')
+      );
+    }),
+    `${host}: missing Cloudflare noindex header`,
+  );
+}
 const seoTitles = new Set();
 const seoDescriptions = new Set();
 const canonicals = new Set();

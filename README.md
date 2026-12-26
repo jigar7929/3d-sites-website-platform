@@ -34,7 +34,13 @@ FW-WS07-T002 adds route-based titles, descriptions, canonical links, social meta
 
 The confirmed production origin is `https://www.flexwrapsolution.com`, configured for the FlexWrap client in `site-config.ts` from `company.productionOrigin`. Canonical page URLs use trailing slashes and omit query parameters and fragments. In T003, verify domain ownership, DNS, and TLS. Configure permanent redirects from HTTP and non-www variants to HTTPS on `www.flexwrapsolution.com`, preserving the path and query parameters. Verify that canonical paths serve the page directly and that the duplicate Shrink Film route redirects to its category.
 
-`allowIndexing` defaults to `false`, so business pages carry `noindex` while `robots.txt` permits crawlers to read the page directives. Protect preview hosts with access controls or an `X-Robots-Tag: noindex` response header, including previews of a release build. After release approval, enable `allowIndexing` in the production build and run `npm run verify:static` with `FLEXWRAP_EXPECT_INDEXING=1`. Verify live redirects, canonicals, robots directives, and the sitemap before submitting it. Keep the 404 non-indexable.
+The default builds keep business pages non-indexable while `robots.txt` permits crawlers to read page directives. Use `npm run build:flexwrap:public` for the approved production deployment and verify it with `FLEXWRAP_EXPECT_INDEXING=1` set for `npm run verify:static`. For Cloudflare Pages builds, set `FLEXWRAP_PUBLIC_INDEXING=1` only in the Production environment and use the following build command.
+
+```sh
+if [ "$FLEXWRAP_PUBLIC_INDEXING" = "1" ]; then npm run build:flexwrap:public; else npm run build:flexwrap; fi
+```
+
+The Pages `_headers` file blocks indexing on the non-www domain and `pages.dev` aliases, including aliases of the production deployment. Keep custom preview hosts protected with access controls or an `X-Robots-Tag: noindex` response header. The 404 stays non-indexable. Verify live redirects, canonicals, robots directives, and the sitemap before submitting it.
 
 ## Inquiry delivery
 

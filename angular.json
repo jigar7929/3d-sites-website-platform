@@ -147,6 +147,14 @@
               ],
               "outputHashing": "all"
             },
+            "public-indexing": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/flexwrap-solution/src/app/config/search-indexing.ts",
+                  "with": "projects/flexwrap-solution/src/app/config/search-indexing.public.ts"
+                }
+              ]
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,
