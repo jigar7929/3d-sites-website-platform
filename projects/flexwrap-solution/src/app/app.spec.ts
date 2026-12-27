@@ -101,13 +101,19 @@ describe('FlexWrap corporate site', () => {
       harness.routeNativeElement?.querySelector('.inner-banner-image')?.getAttribute('src'),
     ).toBe('/images/hero/hand-stretch-film.webp');
     expect(TestBed.inject(Meta).getTag('name="description"')?.content).toContain(
-      'Hand Stretch Film',
+      'hand stretch film rolls',
     );
 
     await harness.navigateByUrl('/products/shrink-film/shrink-film');
     expect(TestBed.inject(Router).url).toBe('/products/shrink-film');
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent?.trim()).toBe(
       'Shrink Film',
+    );
+    expect(TestBed.inject(Title).getTitle()).toBe(
+      'PE Shrink Film for Bottle Multipacks | FlexWrap Solution',
+    );
+    expect(TestBed.inject(Meta).getTag('name="description"')?.content).toContain(
+      'water bottle multipacks',
     );
   });
 
@@ -181,9 +187,10 @@ describe('FlexWrap corporate site', () => {
     expect(tag('link[rel="canonical"]', 'href')).toBe(
       `${origin}/products/stretch-film/hand-stretch-film/`,
     );
-    expect(tag(property('og:title'), 'content')).toBe('Hand Stretch Film | FlexWrap Solution');
+    const productTitle = 'Hand Stretch Film for Manual Pallet Wrap | FlexWrap Solution';
+    expect(tag(property('og:title'), 'content')).toBe(productTitle);
     expect(tag(name('description'), 'content')).toContain('manual wrapping');
-    expect(tag(name('twitter:title'), 'content')).toBe('Hand Stretch Film | FlexWrap Solution');
+    expect(tag(name('twitter:title'), 'content')).toBe(productTitle);
     expect(graph().map((node: Record<string, unknown>) => node['@type'])).toEqual([
       'WebPage',
       'BreadcrumbList',

@@ -2,7 +2,7 @@ import type { Routes } from '@angular/router';
 import type { PageLink, SeoPageData } from './config/seo-page-data';
 import { flexwrapSiteConfig } from './config/site-config';
 import { innerPageImages } from './content/inner-page-images';
-import { productSeoDescriptions } from './content/product-seo';
+import { productSeoMetadata } from './content/product-seo';
 import { CataloguePage } from './presentation/corporate/pages/catalogue-page';
 import { HomePage } from './presentation/corporate/pages/home-page';
 import { InformationPage } from './presentation/corporate/pages/information-page';
@@ -14,11 +14,11 @@ const productsPage: PageLink = { path: '/products', name: 'Products' };
 
 function pageSeo(
   name: string,
-  description: string | undefined,
+  { title = name, description }: { title?: string; description: string | undefined },
   parents?: readonly PageLink[],
   items?: readonly PageLink[],
 ): SeoPageData {
-  return { name, metadata: { title: `${name} | ${brand}`, description }, parents, items };
+  return { name, metadata: { title: `${title} | ${brand}`, description }, parents, items };
 }
 
 const informationPages = [
@@ -65,7 +65,10 @@ export const routes: Routes = [
       hero: innerPageImages['products'],
       seo: pageSeo(
         productsPage.name,
-        'Explore Surface Protection Film, Stretch Film, Shrink Film and BOPP Self-Adhesive Tape from FlexWrap Solution.',
+        {
+          description:
+            'Explore Surface Protection Film, Stretch Film, Shrink Film and BOPP Self-Adhesive Tape from FlexWrap Solution.',
+        },
         undefined,
         flexwrapSiteConfig.productCategories.map(({ slug, name }) => ({
           path: `/products/${slug}`,
@@ -87,7 +90,7 @@ export const routes: Routes = [
           hero: innerPageImages[category.slug],
           seo: pageSeo(
             category.name,
-            category.description,
+            productSeoMetadata[category.slug] ?? { description: category.description },
             [productsPage],
             products.length > 1
               ? products.map(({ slug, name }) => ({ path: `/${path}/${slug}`, name }))
@@ -107,7 +110,7 @@ export const routes: Routes = [
                 hero: innerPageImages[product.slug],
                 seo: pageSeo(
                   product.name,
-                  productSeoDescriptions[product.id] ?? product.description,
+                  productSeoMetadata[product.slug] ?? { description: product.description },
                   [productsPage, categoryPage],
                 ),
               },
@@ -118,7 +121,12 @@ export const routes: Routes = [
   ...informationPages.map(([path, heading, description]) => ({
     path,
     component: InformationPage,
-    data: { page: path, heading, hero: innerPageImages[path], seo: pageSeo(heading, description) },
+    data: {
+      page: path,
+      heading,
+      hero: innerPageImages[path],
+      seo: pageSeo(heading, { description }),
+    },
   })),
   { path: '404', ...notFound },
   { path: '**', ...notFound },
