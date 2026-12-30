@@ -42,6 +42,10 @@ const flexwrapOutput = 'dist/flexwrap-solution/browser';
 const flexwrapPath = join(flexwrapOutput, 'index.html');
 const flexwrapHtml = await readFile(flexwrapPath, 'utf8');
 const flexwrapDocument = new JSDOM(flexwrapHtml).window.document;
+const favicon = await readFile(join(flexwrapOutput, 'favicon.png'));
+assert.equal(favicon.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+assert.equal(favicon.readUInt32BE(16), 96);
+assert.equal(favicon.readUInt32BE(20), 96);
 const landingPage = flexwrapDocument.body.querySelector(':scope > app-root > app-flexwrap-home');
 assert.ok(landingPage, `${flexwrapPath}: missing FlexWrap landing page`);
 assert.equal(
@@ -115,6 +119,10 @@ function single(document, selector, label) {
 }
 
 function verifySeo(document, route) {
+  const icon = single(document, 'link[rel="icon"]', route);
+  assert.equal(icon.getAttribute('href'), '/favicon.png', route);
+  assert.equal(icon.getAttribute('type'), 'image/png', route);
+  assert.equal(icon.getAttribute('sizes'), '96x96', route);
   const title = single(document, 'title', route).textContent.trim();
   const meta = (key) => single(document, `meta[name="${key}"]`, route).content;
   const og = (key) => single(document, `meta[property="og:${key}"]`, route).content;
